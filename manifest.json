@@ -17,7 +17,7 @@
   "content_scripts": [
     {
       "matches": ["*://*/*"],
-      "js": ["main.js"],
+      "js": ["dictionary.js", "main.js"],
       "css": ["main.css"]
     }
   ]
