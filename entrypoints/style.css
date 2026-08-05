@@ -1,0 +1,26 @@
+.dogwhistle {
+  background-color: yellow;
+  color: black;
+}
+
+.dogwhistle-tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.dogwhistle-tooltiptext {
+  visibility: hidden;
+  width: 130px;
+  background-color: black;
+  color: #ffffff;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 1; /* Ensure tooltip is displayed above content */
+}
+
+.dogwhistle-tooltip:hover .dogwhistle-tooltiptext {
+  visibility: visible;
+}
