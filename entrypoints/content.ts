@@ -17,7 +17,30 @@ function findWords(words: string[], root = document.body) {
     matches.push(node);
   }
 
-  return matches;
+  for (const textNode of matches) {
+    const text = textNode.textContent;
+    regex.lastIndex = 0;
+
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    let match;
+
+    while ((match = regex.exec(text))) {
+      if (match.index > lastIndex) {
+        fragment.appendChild(
+          document.createTextNode(text.slice(lastIndex, match.index))
+        );
+      }
+      const mark = document.createElement('mark');
+      mark.textContent = match[0];
+      fragment.appendChild(mark);
+
+      lastIndex = match.index + match[0].length;
+    }
+
+    fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+    textNode.parentNode.replaceChild(fragment, textNode);
+  }
 }
 
 export default defineContentScript({
