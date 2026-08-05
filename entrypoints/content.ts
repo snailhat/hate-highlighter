@@ -46,8 +46,9 @@ function findWords(words: string[], root = document.body) {
 export default defineContentScript({
   matches: ['<all_urls>'],
   runAt: 'document_idle',
-  main() {
-    const words = ['abie', 'Christ-killer'];
+  async main() {
+    const url = browser.runtime.getURL('words.json');
+    const words = await (await fetch(url)).json();
     const results = findWords(words);
     console.log(results);
   },
