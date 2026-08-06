@@ -3,7 +3,7 @@
 This extension highlights and explains hatespeech on the internet
 
 ## Build commands
-```
+```bash
 bun install
 bun run zip:firefox
 ```
