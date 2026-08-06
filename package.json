@@ -1,6 +1,6 @@
 {
-  "name": "wxt-starter",
-  "description": "manifest.json description",
+  "name": "hate-highlighter",
+  "description": "This extension highlights and explains hatespeech on the internet",
   "private": true,
   "version": "0.0.0",
   "type": "module",
