@@ -2,7 +2,7 @@
   "name": "hate-highlighter",
   "description": "This extension highlights and explains hatespeech on the internet",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",
