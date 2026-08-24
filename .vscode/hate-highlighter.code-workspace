@@ -2,6 +2,7 @@
   "folders": [
     { "name": "🧩 extension", "path": "../extension" },
     { "name": "🕸️ website", "path": "../website" },
+    { "name": "📚 dictionary", "path": "../dictionary" },
     { "name": "root", "path": "../" },
   ],
 }
