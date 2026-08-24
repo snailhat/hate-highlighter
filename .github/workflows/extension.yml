@@ -1,6 +1,10 @@
 name: main
 
 on: [push]
+defaults:
+    run:
+        working-directory: ./extension
+
 jobs:
     lint:
         runs-on: ubuntu-latest
