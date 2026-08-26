@@ -1,0 +1,21 @@
+baseURL: "https://hate-highlighter.sanilhat.com/"
+locale: "en-us"
+title: "Hate Highlighter"
+theme: ["PaperMod"]
+
+params:
+  profileMode:
+    enabled: true
+    title: Welcome to Hate Highlighter
+    subtitle: Hate Highlighter is a collection of tools to help identify and understand hateful speech on the internet.
+    # imageUrl: "<image link>" # optional
+    # imageTitle: "<title of image as alt>" # optional
+    # imageWidth: 120 # custom size
+    # imageHeight: 120 # custom size
+    buttons:
+      - name: Firefox Addon
+        url: "https://addons.mozilla.org/en-GB/firefox/addon/hate-highlighter/"
+
+  socialIcons:
+    - name: github
+      url: https://github.com/snailhat/hate-highlighter
