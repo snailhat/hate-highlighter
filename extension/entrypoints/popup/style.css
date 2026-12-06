@@ -14,12 +14,49 @@ body {
 }
 
 .popup h1 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-size: 15px;
 }
 
-.placeholder {
+.severities {
+  display: grid;
+  gap: 8px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.severity {
+  --severity-fg: #1d4ed8;
+  --severity-bg: rgb(29 78 216 / 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--severity-fg);
+  background: var(--severity-bg);
+}
+
+.severity--mid {
+  --severity-fg: #b45309;
+  --severity-bg: rgb(180 83 9 / 0.14);
+}
+
+.severity--high {
+  --severity-fg: #b91c1c;
+  --severity-bg: rgb(185 28 28 / 0.12);
+}
+
+.severity__label {
   font-size: 13px;
-  opacity: 0.7;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.severity__count {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
