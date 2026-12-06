@@ -1,18 +1,27 @@
 import Mark from 'mark.js';
+import { setSeverityCounts } from '@/utils/severity';
+import './style.css';
 
 export default defineContentScript({
   matches: ['<all_urls>'],
   runAt: 'document_idle',
   async main() {
-    const url = browser.runtime.getURL('words.json');
-    const words = await (await fetch(url)).json();
-    const instance = new Mark(document.body);
-    instance.mark(words,
-      {
-        exclude: ['script', 'style'],     // skip these elements
-        separateWordSearch: false,        // treat each array item as a whole phrase, not split into individual words
-        accuracy: 'partially',            // include partial-word matches because they are often included in usernames and other identifiers
-      }
-    );
+    try {
+      const url = browser.runtime.getURL('words.json');
+      const response = await fetch(url);
+      const words = await response.json();
+
+      const instance = new Mark(document.body);
+      instance.mark(words, {
+        exclude: ['script', 'style'],
+        separateWordSearch: false,
+        accuracy: 'partially',
+        done: (totalMatches) => {
+          void setSeverityCounts({ low: 0, mid: totalMatches, high: 0 });
+        },
+      });
+    } catch (error) {
+      console.error('Failed to initialize content script:', error);
+    }
   },
 });
