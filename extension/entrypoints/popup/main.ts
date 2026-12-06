@@ -1,0 +1,1 @@
+console.log('Hate Highlighter popup loaded');
