@@ -4,6 +4,8 @@ title: "Hate Highlighter"
 theme: ["PaperMod"]
 
 params:
+  ShowShareButtons: true
+  ShowReadingTime: true
   profileMode:
     enabled: true
     title: Welcome to Hate Highlighter
@@ -15,6 +17,8 @@ params:
     buttons:
       - name: Firefox Addon
         url: "https://addons.mozilla.org/en-GB/firefox/addon/hate-highlighter/"
+      - name: Chrome Extension
+        url: ""
 
   socialIcons:
     - name: github
