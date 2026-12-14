@@ -40,7 +40,7 @@ To create a toolkit that helps people identify and understand hateful speech acr
 
 ### Dictionary
 
-- `dictionary/words.json` — curated list of 150+ hate speech terms, phrases, and dog whistles. This is the data source consumed by the browser extension content script.
+- `dictionary/words.json` — curated list of 93 hate speech terms, phrases, and dog whistles. Each entry is `{ "word": string, "severity": "low" | "mid" | "high" }`: **high** = explicit slurs, extremist slogans/symbols, Holocaust mockery; **mid** = dog whistles and coded conspiracy references; **low** = ordinary words whose hatefulness depends on context. This is the single source of truth consumed by the browser extension content script.
 - Terms include: racial slurs, neo-Nazi slogans (e.g., "1488", "88"), conspiracy tropes ("ZOG", "Space Lasers"), and coded language ("Globalists", "Cultural marxism").
 
 ---
@@ -67,7 +67,7 @@ To create a toolkit that helps people identify and understand hateful speech acr
 
 - The extension and website are separate projects sharing the same dictionary data.
 - Website is a Hugo submodule (`website/themes/PaperMod`); run `hugo` inside `website/` to build.
-- Add new terms to `dictionary/words.json`; rebuild the extension with `bun run build`.
+- Add new terms to `dictionary/words.json`; `bun run build` (from `extension/`) automatically syncs it to `extension/public/words.json` via `scripts/sync-dictionary.ts`, which also validates the schema.
 - Severity counts in the popup are persisted via Chrome/Firefox storage API.
 
 ---

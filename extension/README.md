@@ -21,6 +21,10 @@ bun install
 bun run zip:firefox
 ```
 
+`dev`/`build`/`zip` first run `bun run sync:dictionary`, which copies the
+canonical `../dictionary/words.json` (93 `{ word, severity }` entries) into
+`public/words.json` and validates the schema. Edit terms there, not in `public/`.
+
 ## Links
 [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole/06beedd0-76c5-4911-9e0b-c088c184e144)
 [Mozilla Add-on](https://addons.mozilla.org/en-GB/firefox/addon/hate-highlighter/)

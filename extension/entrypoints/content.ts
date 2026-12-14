@@ -1,5 +1,14 @@
 import Mark from 'mark.js';
-import { setSeverityCounts } from '@/utils/severity';
+import {
+  groupWordsBySeverity,
+  MARK_ORDER,
+  type DictionaryEntry,
+} from '@/utils/dictionary';
+import {
+  EMPTY_COUNTS,
+  setSeverityCounts,
+  type SeverityCounts,
+} from '@/utils/severity';
 import './style.css';
 
 export default defineContentScript({
@@ -9,17 +18,31 @@ export default defineContentScript({
     try {
       const url = browser.runtime.getURL('words.json');
       const response = await fetch(url);
-      const words = await response.json();
+      const entries = (await response.json()) as DictionaryEntry[];
+      const grouped = groupWordsBySeverity(entries);
 
+      const counts: SeverityCounts = { ...EMPTY_COUNTS };
       const instance = new Mark(document.body);
-      instance.mark(words, {
-        exclude: ['script', 'style'],
-        separateWordSearch: false,
-        accuracy: 'partially',
-        done: (totalMatches) => {
-          void setSeverityCounts({ low: 0, mid: totalMatches, high: 0 });
-        },
-      });
+
+      // Mark most severe first; 'mark' in exclude stops later passes from
+      // re-matching (and double-counting) text already wrapped by earlier ones.
+      for (const severity of MARK_ORDER) {
+        const words = grouped[severity];
+        if (words.length === 0) continue;
+        await new Promise<void>((resolve) => {
+          instance.mark(words, {
+            exclude: ['script', 'style', 'mark'],
+            separateWordSearch: false,
+            accuracy: 'partially',
+            done: (totalMatches) => {
+              counts[severity] = totalMatches;
+              resolve();
+            },
+          });
+        });
+      }
+
+      await setSeverityCounts(counts);
     } catch (error) {
       console.error('Failed to initialize content script:', error);
     }
