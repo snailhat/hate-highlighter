@@ -12,6 +12,7 @@
     "build:firefox": "bun run sync:dictionary && wxt build -b firefox",
     "zip": "bun run sync:dictionary && wxt zip",
     "zip:firefox": "bun run sync:dictionary && wxt zip -b firefox",
+    "publish": "wxt submit --firefox-zip .output/hate-highlighter-${npm_package_version}-firefox.zip --firefox-sources-zip .output/hate-highlighter-${npm_package_version}-sources.zip",
     "compile": "tsc --noEmit",
     "lint": "eslint .",
     "test": "bun test",
