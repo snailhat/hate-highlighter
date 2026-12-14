@@ -14,7 +14,7 @@ To create a toolkit that helps people identify and understand hateful speech acr
 
 ### Browser Extension
 
-- **What it does**: Highlights hate speech words and phrases on any webpage, using a curated dictionary of 150+ terms (slurs, dog whistles, neo-Nazi terminology).
+- **What it does**: Highlights hate speech words and phrases on any webpage, using a curated dictionary of 93 terms (slurs, dog whistles, neo-Nazi terminology).
 - **How it works**: Content script fetches `words.json` and uses [mark.js](https://github.com/johndigital/mark.js) to highlight matches. A popup UI shows severity counts (low/mid/high) stored in browser storage.
 - **Platforms**: Chrome (MV3) and Firefox (MV2).
 - **Installation**: 

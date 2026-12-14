@@ -1,4 +1,8 @@
-import type { Severity } from './severity';
+import type Mark from 'mark.js';
+import type { Severity, SeverityCounts } from './severity';
+
+/** All severity levels, least to most severe. */
+export const SEVERITIES: readonly Severity[] = ['low', 'mid', 'high'];
 
 /** One entry in `words.json` (see `dictionary/words.json` at the repo root). */
 export interface DictionaryEntry {
@@ -30,4 +34,38 @@ export function groupWordsBySeverity(
     grouped[entry.severity].push(entry.word);
   }
   return grouped;
+}
+
+/**
+ * Highlight all dictionary entries in the mark.js instance's context,
+ * most severe first, tagging each match with its severity class.
+ * Returns the per-severity match counts.
+ */
+export async function markBySeverity(
+  instance: Mark,
+  entries: readonly DictionaryEntry[],
+): Promise<SeverityCounts> {
+  const grouped = groupWordsBySeverity(entries);
+  const counts: SeverityCounts = { low: 0, mid: 0, high: 0 };
+
+  // 'mark' in exclude stops later passes from re-matching (and
+  // double-counting) text already wrapped by earlier ones.
+  for (const severity of MARK_ORDER) {
+    const words = grouped[severity];
+    if (words.length === 0) continue;
+    await new Promise<void>((resolve) => {
+      instance.mark(words, {
+        exclude: ['script', 'style', 'mark'],
+        separateWordSearch: false,
+        accuracy: 'partially',
+        className: SEVERITY_CLASS[severity],
+        done: (totalMatches) => {
+          counts[severity] = totalMatches;
+          resolve();
+        },
+      });
+    });
+  }
+
+  return counts;
 }

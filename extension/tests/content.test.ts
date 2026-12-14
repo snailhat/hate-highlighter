@@ -1,24 +1,18 @@
 import { describe, it, expect, beforeEach } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { Window } from 'happy-dom';
 import {
   groupWordsBySeverity,
   MARK_ORDER,
+  SEVERITIES,
   SEVERITY_CLASS,
+  markBySeverity,
   type DictionaryEntry,
 } from '@/utils/dictionary';
-import type { SeverityCounts } from '@/utils/severity';
+import { setupDom } from './setup-dom';
 
-// Set up a happy-dom DOM before importing mark.js (which needs `document`).
-const window = new Window();
-globalThis.window = window as unknown as Window & typeof globalThis;
-(globalThis as any).document = window.document;
-(globalThis as any).NodeFilter = window.NodeFilter;
-(globalThis as any).NodeList = window.NodeList;
-(globalThis as any).navigator = window.navigator;
-
-// Import after globals are set.
+// Set up DOM globals before importing mark.js (which needs `document`).
+const window = setupDom();
 const { default: Mark } = await import('mark.js');
 
 const ENTRIES: DictionaryEntry[] = [
@@ -34,28 +28,10 @@ function setupPage(html: string): void {
   window.document.body.appendChild(container);
 }
 
-/** Mirrors the content script: mark per severity, most severe first, count each. */
-async function markBySeverity(entries: readonly DictionaryEntry[]): Promise<SeverityCounts> {
-  const grouped = groupWordsBySeverity(entries);
-  const counts: SeverityCounts = { low: 0, mid: 0, high: 0 };
-  const instance = new (Mark as any)(window.document.body);
-  for (const severity of MARK_ORDER) {
-    const words = grouped[severity];
-    if (words.length === 0) continue;
-    await new Promise<void>((resolvePromise) => {
-      instance.mark(words, {
-        exclude: ['script', 'style', 'mark'],
-        separateWordSearch: false,
-        accuracy: 'partially',
-        className: SEVERITY_CLASS[severity],
-        done: (total: number) => {
-          counts[severity] = total;
-          resolvePromise();
-        },
-      });
-    });
-  }
-  return counts;
+function newMarker(): InstanceType<typeof Mark> {
+  // happy-dom's HTMLElement is a distinct type from lib.dom's; mark.js
+  // only needs a real DOM root, so bridge the two at this boundary.
+  return new Mark(window.document.body as unknown as HTMLElement);
 }
 
 describe('groupWordsBySeverity', () => {
@@ -79,7 +55,7 @@ describe('content script highlighting', () => {
 
   it('wraps dictionary words in <mark> elements and counts per severity', async () => {
     setupPage('<p>Abie was Greedy and the Globalists took Kike money</p>');
-    const counts = await markBySeverity(ENTRIES);
+    const counts = await markBySeverity(newMarker(), ENTRIES);
     const marks = window.document.querySelectorAll('mark');
     expect(marks.length).toBe(4);
     expect(counts).toEqual({ low: 1, mid: 1, high: 2 });
@@ -87,7 +63,7 @@ describe('content script highlighting', () => {
 
   it('tags each <mark> with its severity class', async () => {
     setupPage('<p>Abie was Greedy and the Globalists took Kike money</p>');
-    await markBySeverity(ENTRIES);
+    await markBySeverity(newMarker(), ENTRIES);
     expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.high}`).length).toBe(2);
     expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.mid}`).length).toBe(1);
     expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.low}`).length).toBe(1);
@@ -100,7 +76,7 @@ describe('content script highlighting', () => {
 
   it('does not double-count a low term inside an already-marked high phrase', async () => {
     setupPage('<p>How long does it take for Cookie Monster to eat 6 million cookies</p>');
-    const counts = await markBySeverity([
+    const counts = await markBySeverity(newMarker(), [
       { word: 'How long does it take for Cookie Monster to eat 6 million cookies', severity: 'high' },
       { word: '6 million', severity: 'low' },
     ]);
@@ -113,7 +89,7 @@ describe('content script highlighting', () => {
 
   it('does not mark plain words', async () => {
     setupPage('<p>hello world</p>');
-    const counts = await markBySeverity(ENTRIES);
+    const counts = await markBySeverity(newMarker(), ENTRIES);
     expect(window.document.querySelectorAll('mark').length).toBe(0);
     expect(counts).toEqual({ low: 0, mid: 0, high: 0 });
   });
@@ -122,7 +98,6 @@ describe('content script highlighting', () => {
 describe('dictionary/words.json', () => {
   const wordsPath = fileURLToPath(new URL('../../dictionary/words.json', import.meta.url));
   const entries = JSON.parse(readFileSync(wordsPath, 'utf8')) as DictionaryEntry[];
-  const SEVERITIES = new Set(['low', 'mid', 'high']);
 
   it('is a non-empty array of { word, severity } entries', () => {
     expect(Array.isArray(entries)).toBe(true);
@@ -130,7 +105,7 @@ describe('dictionary/words.json', () => {
     for (const entry of entries) {
       expect(typeof entry.word).toBe('string');
       expect(entry.word.trim().length).toBeGreaterThan(0);
-      expect(SEVERITIES.has(entry.severity)).toBe(true);
+      expect(SEVERITIES.includes(entry.severity)).toBe(true);
     }
   });
 
@@ -141,6 +116,6 @@ describe('dictionary/words.json', () => {
 
   it('contains terms at every severity', () => {
     const severities = new Set(entries.map((e) => e.severity));
-    expect(severities).toEqual(new Set(['low', 'mid', 'high']));
+    expect(severities).toEqual(new Set(SEVERITIES));
   });
 });

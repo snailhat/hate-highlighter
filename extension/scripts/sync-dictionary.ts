@@ -6,11 +6,12 @@
 import { copyFileSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SEVERITIES } from '../utils/dictionary';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const SOURCE = resolve(SCRIPT_DIR, '../../dictionary/words.json');
 const DEST = resolve(SCRIPT_DIR, '../public/words.json');
-const SEVERITIES = new Set(['low', 'mid', 'high']);
+const VALID_SEVERITIES = new Set<string>(SEVERITIES);
 
 function fail(message: string): never {
   throw new Error(`sync-dictionary: ${message} (in ${SOURCE})`);
@@ -28,7 +29,7 @@ for (const [index, entry] of parsed.entries()) {
   if (typeof word !== 'string' || word.trim() === '') {
     fail(`entry ${index} has a missing or empty "word"`);
   }
-  if (typeof severity !== 'string' || !SEVERITIES.has(severity)) {
+  if (typeof severity !== 'string' || !VALID_SEVERITIES.has(severity)) {
     fail(`entry ${index} ("${word}") has an invalid "severity": ${String(severity)}`);
   }
   if (seen.has(word)) fail(`duplicate word "${word}"`);

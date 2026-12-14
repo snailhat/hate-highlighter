@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, mock } from 'bun:test';
-import { Window } from 'happy-dom';
+import { setupDom } from './setup-dom';
 
 // Mock the storage module so getSeverityCounts returns known values
 // instead of trying to access browser.storage outside the extension runtime.
@@ -32,9 +32,7 @@ describe('popup rendering', () => {
   beforeEach(() => {
     // Set up a happy-dom DOM with the popup HTML, so that when the
     // popup module runs `void main()`, the DOM elements exist.
-    const window = new Window();
-    globalThis.window = window as unknown as Window & typeof globalThis;
-    globalThis.document = window.document;
+    setupDom();
     document.body.innerHTML = POPUP_HTML;
   });
 

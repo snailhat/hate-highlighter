@@ -13,6 +13,8 @@
     "zip": "bun run sync:dictionary && wxt zip",
     "zip:firefox": "bun run sync:dictionary && wxt zip -b firefox",
     "compile": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "bun test",
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
@@ -21,6 +23,7 @@
     "@eslint/json": "^2.0.1",
     "@eslint/markdown": "^8.0.3",
     "@types/mark.js": "^8.11.12",
+    "bun-types": "^1.4.5",
     "eslint": "^10.8.0",
     "globals": "^17.9.0",
     "happy-dom": "^21.0.4",
