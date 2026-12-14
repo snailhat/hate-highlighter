@@ -2,6 +2,7 @@ import Mark from 'mark.js';
 import {
   groupWordsBySeverity,
   MARK_ORDER,
+  SEVERITY_CLASS,
   type DictionaryEntry,
 } from '@/utils/dictionary';
 import {
@@ -34,6 +35,7 @@ export default defineContentScript({
             exclude: ['script', 'style', 'mark'],
             separateWordSearch: false,
             accuracy: 'partially',
+            className: SEVERITY_CLASS[severity],
             done: (totalMatches) => {
               counts[severity] = totalMatches;
               resolve();

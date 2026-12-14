@@ -14,6 +14,13 @@ export interface DictionaryEntry {
  */
 export const MARK_ORDER: readonly Severity[] = ['high', 'mid', 'low'];
 
+/** CSS class applied to highlighted terms of each severity (see entrypoints/style.css). */
+export const SEVERITY_CLASS: Record<Severity, string> = {
+  low: 'hh-severity-low',
+  mid: 'hh-severity-mid',
+  high: 'hh-severity-high',
+};
+
 /** Split dictionary entries into word lists per severity, for the content script. */
 export function groupWordsBySeverity(
   entries: readonly DictionaryEntry[],

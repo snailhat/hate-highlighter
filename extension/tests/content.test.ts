@@ -5,6 +5,7 @@ import { Window } from 'happy-dom';
 import {
   groupWordsBySeverity,
   MARK_ORDER,
+  SEVERITY_CLASS,
   type DictionaryEntry,
 } from '@/utils/dictionary';
 import type { SeverityCounts } from '@/utils/severity';
@@ -46,6 +47,7 @@ async function markBySeverity(entries: readonly DictionaryEntry[]): Promise<Seve
         exclude: ['script', 'style', 'mark'],
         separateWordSearch: false,
         accuracy: 'partially',
+        className: SEVERITY_CLASS[severity],
         done: (total: number) => {
           counts[severity] = total;
           resolvePromise();
@@ -83,6 +85,19 @@ describe('content script highlighting', () => {
     expect(counts).toEqual({ low: 1, mid: 1, high: 2 });
   });
 
+  it('tags each <mark> with its severity class', async () => {
+    setupPage('<p>Abie was Greedy and the Globalists took Kike money</p>');
+    await markBySeverity(ENTRIES);
+    expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.high}`).length).toBe(2);
+    expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.mid}`).length).toBe(1);
+    expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.low}`).length).toBe(1);
+    // Every mark carries exactly one severity class
+    for (const mark of window.document.querySelectorAll('mark')) {
+      const classes = Object.values(SEVERITY_CLASS).filter((c) => mark.classList.contains(c));
+      expect(classes.length).toBe(1);
+    }
+  });
+
   it('does not double-count a low term inside an already-marked high phrase', async () => {
     setupPage('<p>How long does it take for Cookie Monster to eat 6 million cookies</p>');
     const counts = await markBySeverity([
@@ -90,8 +105,10 @@ describe('content script highlighting', () => {
       { word: '6 million', severity: 'low' },
     ]);
     expect(counts).toEqual({ low: 0, mid: 0, high: 1 });
-    // No nested <mark> elements
+    // No nested <mark> elements, and the surviving mark is the high one
     expect(window.document.querySelectorAll('mark mark').length).toBe(0);
+    expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.high}`).length).toBe(1);
+    expect(window.document.querySelectorAll(`mark.${SEVERITY_CLASS.low}`).length).toBe(0);
   });
 
   it('does not mark plain words', async () => {

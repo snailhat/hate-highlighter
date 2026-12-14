@@ -1,6 +1,22 @@
 mark {
-  background-color: yellow;
   color: black;
+}
+
+/*
+ * Highlight colours match the popup palette (see popup/style.css),
+ * as solid tints of its hues so they stay readable over any page
+ * background: blue (low) -> amber (mid) -> red (high).
+ */
+mark.hh-severity-low {
+  background-color: #bfdbfe; /* blue-200, tint of popup #1d4ed8 */
+}
+
+mark.hh-severity-mid {
+  background-color: #fde68a; /* amber-200, tint of popup #b45309 */
+}
+
+mark.hh-severity-high {
+  background-color: #fecaca; /* red-200, tint of popup #b91c1c */
 }
 
 .dogwhistle-tooltip {
