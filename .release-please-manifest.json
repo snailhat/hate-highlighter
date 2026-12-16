@@ -1,0 +1,8 @@
+{
+  "name": "hate-highlighter",
+  "version": "0.1.0",
+  "changelogUrl": "https://github.com/snailhat/hate-highlighter/compare/v0.1.0...HEAD",
+  "issues": {
+    "url_template": "https://github.com/snailhat/hate-highlighter/issues/{}"
+  }
+}
