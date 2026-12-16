@@ -14,6 +14,13 @@ export default defineContentScript({
 
       const counts = await markBySeverity(new Mark(document.body), entries);
       await setSeverityCounts(counts);
+
+      // Notify background to update the badge for this tab
+      try {
+        await browser.runtime.sendMessage({ type: 'UPDATE_BADGE', counts });
+      } catch {
+        // Background may not be ready (e.g. during tests); ignore.
+      }
     } catch (error) {
       console.error('Failed to initialize content script:', error);
     }
