@@ -19,6 +19,10 @@ params:
         url: "https://addons.mozilla.org/en-GB/firefox/addon/hate-highlighter/"
       - name: Chrome Extension
         url: ""
+      - name: Dictionary
+        url: "/dictionary/"
+      - name: Search
+        url: "/search/"
 
   socialIcons:
     - name: github
