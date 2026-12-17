@@ -6,8 +6,9 @@ export const SEVERITIES: readonly Severity[] = ['low', 'mid', 'high'];
 
 /** One entry in `words.json` (see `dictionary/words.json` at the repo root). */
 export interface DictionaryEntry {
-  word: string;
+  terms: readonly string[];
   severity: Severity;
+  uuid?: string;
 }
 
 /**
@@ -31,7 +32,7 @@ export function groupWordsBySeverity(
 ): Record<Severity, string[]> {
   const grouped: Record<Severity, string[]> = { low: [], mid: [], high: [] };
   for (const entry of entries) {
-    grouped[entry.severity].push(entry.word);
+    grouped[entry.severity].push(...entry.terms);
   }
   return grouped;
 }

@@ -1,95 +1,611 @@
 [
-  { "word": "Abie", "severity": "high" },
-  { "word": "Ashki-nazi", "severity": "high" },
-  { "word": "Christ-killer", "severity": "high" },
-  { "word": "Hebe", "severity": "high" },
-  { "word": "Heeb", "severity": "high" },
-  { "word": "Hymie", "severity": "high" },
-  { "word": "Ikey", "severity": "high" },
-  { "word": "Ikey-Mo", "severity": "high" },
-  { "word": "Jewboy", "severity": "high" },
-  { "word": "Kike", "severity": "high" },
-  { "word": "Sheeny", "severity": "high" },
-  { "word": "Shylock", "severity": "high" },
-  { "word": "Yahood", "severity": "high" },
-  { "word": "Yahud", "severity": "high" },
-  { "word": "Yid", "severity": "high" },
-  { "word": "Zhyd", "severity": "high" },
-  { "word": "1-11", "severity": "low" },
-  { "word": "100%", "severity": "low" },
-  { "word": "109", "severity": "mid" },
-  { "word": "110", "severity": "mid" },
-  { "word": "12", "severity": "low" },
-  { "word": "13", "severity": "low" },
-  { "word": "14", "severity": "high" },
-  { "word": "14 words", "severity": "high" },
-  { "word": "1488", "severity": "high" },
-  { "word": "88", "severity": "high" },
-  { "word": "271K", "severity": "low" },
-  { "word": "6 million", "severity": "low" },
-  { "word": "6 gorillion", "severity": "high" },
-  { "word": "6MWE", "severity": "high" },
-  { "word": "83", "severity": "low" },
-  { "word": "AKIA", "severity": "low" },
-  { "word": "Arbeit Macht Frei", "severity": "high" },
-  { "word": "Ballpoint pen", "severity": "low" },
-  { "word": "Bankers", "severity": "low" },
-  { "word": "Blut und Boden", "severity": "high" },
-  { "word": "Blood and Soil", "severity": "high" },
-  { "word": "Blut und Ehre", "severity": "high" },
-  { "word": "Blood and Honor", "severity": "high" },
-  { "word": "Cultural marxism", "severity": "mid" },
-  { "word": "Delousing", "severity": "mid" },
-  { "word": "Dual Loyalty", "severity": "mid" },
-  { "word": "Early Life", "severity": "mid" },
-  { "word": "Early Lifer", "severity": "mid" },
-  { "word": "George Soros", "severity": "mid" },
-  { "word": "Globalists", "severity": "mid" },
-  { "word": "Elites", "severity": "low" },
-  { "word": "Greedy", "severity": "low" },
-  { "word": "HH", "severity": "high" },
-  { "word": "How long does it take for Cookie Monster to eat 6 million cookies", "severity": "high" },
-  { "word": "How long does it take for Cookie Monster to bake 6 million cookies", "severity": "high" },
-  { "word": "Khazars", "severity": "mid" },
-  { "word": "Khazar Theory", "severity": "mid" },
-  { "word": "Khazar Milkers", "severity": "high" },
-  { "word": "Kosher Tax", "severity": "mid" },
-  { "word": "Lizard people", "severity": "low" },
-  { "word": "Muh Holocaust", "severity": "high" },
-  { "word": "New World Order", "severity": "mid" },
-  { "word": "Oven Dodger", "severity": "high" },
-  { "word": "Pepe The Frog", "severity": "mid" },
-  { "word": "Protocol of the Elders of Zion", "severity": "mid" },
-  { "word": "Prussian Blue", "severity": "high" },
-  { "word": "Rothschild", "severity": "mid" },
-  { "word": "Space Lasers", "severity": "mid" },
-  { "word": "Swimming Pool", "severity": "low" },
-  { "word": "TJD", "severity": "mid" },
-  { "word": "TZD", "severity": "mid" },
-  { "word": "The Goyim Know", "severity": "mid" },
-  { "word": "The Happy Merchant", "severity": "high" },
-  { "word": "The Jewish Question", "severity": "high" },
-  { "word": "The Jewish Problem", "severity": "high" },
-  { "word": "Well, Well, Well", "severity": "low" },
-  { "word": "Wooden Doors", "severity": "high" },
-  { "word": "WPWW", "severity": "high" },
-  { "word": "You Will Not Replace Us", "severity": "high" },
-  { "word": "ZOG", "severity": "mid" },
-  { "word": "Zyklon B", "severity": "high" },
-  { "word": "🪁", "severity": "low" },
-  { "word": "👃", "severity": "high" },
-  { "word": "⚡️⚡️", "severity": "high" },
-  { "word": "Christ was a Jew", "severity": "low" },
-  { "word": "Jesus was Jewish", "severity": "low" },
-  { "word": "John 7:1", "severity": "low" },
-  { "word": "John 8:44", "severity": "low" },
-  { "word": "John 10:31", "severity": "low" },
-  { "word": "Luke 19:11-27", "severity": "low" },
-  { "word": "Matthew 12:30", "severity": "low" },
-  { "word": "Matthew 23 (22:33-34)", "severity": "low" },
-  { "word": "Pharisee", "severity": "low" },
-  { "word": "Revelations 2:9 & 3:9", "severity": "low" },
-  { "word": "Simeon", "severity": "low" },
-  { "word": "Simon of Trent", "severity": "mid" },
-  { "word": "Thessalonians 2:14-16", "severity": "low" }
+  {
+    "terms": [
+      "Abie"
+    ],
+    "severity": "high",
+    "uuid": "9b9b4057-beaf-4e08-acca-acad64fd7e47"
+  },
+  {
+    "terms": [
+      "Ashki-nazi"
+    ],
+    "severity": "high",
+    "uuid": "e96f29d5-6f72-406a-83e2-5412f2371e2c"
+  },
+  {
+    "terms": [
+      "Christ-killer"
+    ],
+    "severity": "high",
+    "uuid": "02609960-5342-4146-953e-7af4e6b0cd45"
+  },
+  {
+    "terms": [
+      "Hebe",
+      "Heeb"
+    ],
+    "severity": "high",
+    "uuid": "f37e2cc9-aa65-4b82-97ba-810077ff5f3e"
+  },
+  {
+    "terms": [
+      "Hymie"
+    ],
+    "severity": "high",
+    "uuid": "4d107707-fb36-4b5b-a46c-47c996d0f147"
+  },
+  {
+    "terms": [
+      "Ikey",
+      "Ikey-Mo"
+    ],
+    "severity": "high",
+    "uuid": "f677bcc3-8a89-45f9-94ae-32720aa8da09"
+  },
+  {
+    "terms": [
+      "Jewboy"
+    ],
+    "severity": "high",
+    "uuid": "df05f9cb-0fcf-4b6d-bb9f-a644d9ba7515"
+  },
+  {
+    "terms": [
+      "Kike"
+    ],
+    "severity": "high",
+    "uuid": "e97d3a60-dbc5-4756-915d-f5a4ccfe7801"
+  },
+  {
+    "terms": [
+      "Sheeny"
+    ],
+    "severity": "high",
+    "uuid": "8aea4d87-b260-4942-9385-7f70b2a6cf75"
+  },
+  {
+    "terms": [
+      "Shylock"
+    ],
+    "severity": "high",
+    "uuid": "5d47894b-a0a5-48dd-8445-d8da81a43e93"
+  },
+  {
+    "terms": [
+      "Yahood",
+      "Yahud"
+    ],
+    "severity": "high",
+    "uuid": "97126a87-358a-4408-ad4e-0d264680ce90"
+  },
+  {
+    "terms": [
+      "Yid"
+    ],
+    "severity": "high",
+    "uuid": "facffb4d-de48-43dc-804f-510c463a6a1a"
+  },
+  {
+    "terms": [
+      "Zhyd"
+    ],
+    "severity": "high",
+    "uuid": "77d96212-e47d-477d-8137-9a297e5616d7"
+  },
+  {
+    "terms": [
+      "1-11"
+    ],
+    "severity": "low",
+    "uuid": "0b36c347-54c6-40df-8c21-3f0a239de50b"
+  },
+  {
+    "terms": [
+      "100%"
+    ],
+    "severity": "low",
+    "uuid": "64f39e39-f019-47d5-ac41-3faeb498c359"
+  },
+  {
+    "terms": [
+      "109"
+    ],
+    "severity": "mid",
+    "uuid": "6c29fbcb-850f-41aa-a01e-14027c4ea570"
+  },
+  {
+    "terms": [
+      "110"
+    ],
+    "severity": "mid",
+    "uuid": "4563fee1-f222-4e04-bda1-d276ec2bd1b9"
+  },
+  {
+    "terms": [
+      "12"
+    ],
+    "severity": "low",
+    "uuid": "fb61bc26-d6f4-410b-af9f-53e5ff9ecdcc"
+  },
+  {
+    "terms": [
+      "13"
+    ],
+    "severity": "low",
+    "uuid": "b7fdfb0a-c7f8-4424-bbfa-c3a1b90a91a6"
+  },
+  {
+    "terms": [
+      "14"
+    ],
+    "severity": "high",
+    "uuid": "5f34e4b6-d672-4e07-8047-04f2e821e5c8"
+  },
+  {
+    "terms": [
+      "14 words"
+    ],
+    "severity": "high",
+    "uuid": "8b440deb-fdb3-4b01-ab70-74a62866e559"
+  },
+  {
+    "terms": [
+      "1488"
+    ],
+    "severity": "high",
+    "uuid": "6a1360de-a833-4ed9-9445-c4a3d39b3ecd"
+  },
+  {
+    "terms": [
+      "88"
+    ],
+    "severity": "high",
+    "uuid": "1e901e65-3622-4b0e-b1c8-c0c8b2e6bb2e"
+  },
+  {
+    "terms": [
+      "271K"
+    ],
+    "severity": "low",
+    "uuid": "8e8666b9-6aa0-463a-aa1d-2bf63c5e86a9"
+  },
+  {
+    "terms": [
+      "6 million"
+    ],
+    "severity": "low",
+    "uuid": "aab13e69-b02b-459b-b443-9c66535802a5"
+  },
+  {
+    "terms": [
+      "6 gorillion"
+    ],
+    "severity": "high",
+    "uuid": "40460c9f-8a8b-4842-a90f-446d3a876669"
+  },
+  {
+    "terms": [
+      "6MWE"
+    ],
+    "severity": "high",
+    "uuid": "0beafc15-7077-4a13-9e0c-86b115c90177"
+  },
+  {
+    "terms": [
+      "83"
+    ],
+    "severity": "low",
+    "uuid": "aa5b8a03-359e-4648-add9-4775bc5252ba"
+  },
+  {
+    "terms": [
+      "AKIA"
+    ],
+    "severity": "low",
+    "uuid": "ad6a4f05-403a-4a35-89a3-7bfa628082e8"
+  },
+  {
+    "terms": [
+      "Arbeit Macht Frei"
+    ],
+    "severity": "high",
+    "uuid": "77b8547d-dfeb-4a26-a23f-a0ee5f08e378"
+  },
+  {
+    "terms": [
+      "Ballpoint pen"
+    ],
+    "severity": "low",
+    "uuid": "c73e905f-ff7d-4529-a753-93ff534857c6"
+  },
+  {
+    "terms": [
+      "Bankers"
+    ],
+    "severity": "low",
+    "uuid": "aeb204b6-7f46-41bd-b3ce-a84a6a78450d"
+  },
+  {
+    "terms": [
+      "Blut und Boden",
+      "Blood and Soil"
+    ],
+    "severity": "high",
+    "uuid": "d04ec100-1e5c-4c14-bb73-e175398aa915"
+  },
+  {
+    "terms": [
+      "Blut und Ehre",
+      "Blood and Honor"
+    ],
+    "severity": "high",
+    "uuid": "bab90020-7473-4504-9fc5-7adcc0ab7a34"
+  },
+  {
+    "terms": [
+      "Cultural marxism"
+    ],
+    "severity": "mid",
+    "uuid": "a7a08772-6cfa-4faa-a74c-9a3a9deed0df"
+  },
+  {
+    "terms": [
+      "Delousing"
+    ],
+    "severity": "mid",
+    "uuid": "c9bef6c9-10aa-4c1e-970f-b732e2f61596"
+  },
+  {
+    "terms": [
+      "Dual Loyalty"
+    ],
+    "severity": "mid",
+    "uuid": "5f855081-3d13-4469-a52e-82f32d7c1564"
+  },
+  {
+    "terms": [
+      "Early Life"
+    ],
+    "severity": "mid",
+    "uuid": "3f622fe7-4f9a-4b19-97ee-33b50c223cc1"
+  },
+  {
+    "terms": [
+      "Early Lifer"
+    ],
+    "severity": "mid",
+    "uuid": "fddacd0d-dd33-4c92-82d2-a6550666004a"
+  },
+  {
+    "terms": [
+      "George Soros"
+    ],
+    "severity": "mid",
+    "uuid": "84fe2dad-b488-4094-b513-3ceb0651b1fc"
+  },
+  {
+    "terms": [
+      "Globalists"
+    ],
+    "severity": "mid",
+    "uuid": "67363501-9bdc-4adf-a07f-428fe8cce8ae"
+  },
+  {
+    "terms": [
+      "Elites"
+    ],
+    "severity": "low",
+    "uuid": "0f90bc59-bf45-459d-994c-4b9b5493bf38"
+  },
+  {
+    "terms": [
+      "Greedy"
+    ],
+    "severity": "low",
+    "uuid": "9720f8e3-1f5b-424c-8515-320ecae44211"
+  },
+  {
+    "terms": [
+      "HH"
+    ],
+    "severity": "high",
+    "uuid": "1c044968-95ac-48f0-b281-b59b0c9e5b48"
+  },
+  {
+    "terms": [
+      "How long does it take for Cookie Monster to eat 6 million cookies",
+      "How long does it take for Cookie Monster to bake 6 million cookies"
+    ],
+    "severity": "high",
+    "uuid": "b09dc926-bd57-4684-ab59-a03d42263d22"
+  },
+  {
+    "terms": [
+      "Khazars"
+    ],
+    "severity": "mid",
+    "uuid": "4e4d4653-e650-4692-852d-40ddc58d46cb"
+  },
+  {
+    "terms": [
+      "Khazar Theory"
+    ],
+    "severity": "mid",
+    "uuid": "db6a7074-79e3-4a0f-8d47-1346d50b2cf9"
+  },
+  {
+    "terms": [
+      "Khazar Milkers"
+    ],
+    "severity": "high",
+    "uuid": "11f0ad3f-1e87-4eff-bb61-590e31536572"
+  },
+  {
+    "terms": [
+      "Kosher Tax"
+    ],
+    "severity": "mid",
+    "uuid": "bbd3caa9-9679-4f54-aed0-cb3e3367ab93"
+  },
+  {
+    "terms": [
+      "Lizard people"
+    ],
+    "severity": "low",
+    "uuid": "0732b551-695c-4fee-8bca-ef46d157d140"
+  },
+  {
+    "terms": [
+      "Muh Holocaust"
+    ],
+    "severity": "high",
+    "uuid": "67256dad-cd6c-4827-bd52-d4b2bdd455e8"
+  },
+  {
+    "terms": [
+      "New World Order"
+    ],
+    "severity": "mid",
+    "uuid": "52f200a3-9412-4a28-be2d-fc3c7f2e24ca"
+  },
+  {
+    "terms": [
+      "Oven Dodger"
+    ],
+    "severity": "high",
+    "uuid": "1dfaf17f-ac7a-4006-af49-0fd0d21006eb"
+  },
+  {
+    "terms": [
+      "Pepe The Frog"
+    ],
+    "severity": "mid",
+    "uuid": "6a18502b-db91-4e7f-8499-d2d080931ccc"
+  },
+  {
+    "terms": [
+      "Protocol of the Elders of Zion"
+    ],
+    "severity": "mid",
+    "uuid": "169a056b-c45a-4385-8d30-0afa598acc34"
+  },
+  {
+    "terms": [
+      "Prussian Blue"
+    ],
+    "severity": "high",
+    "uuid": "00709072-6d20-481e-bf42-b42ba043b060"
+  },
+  {
+    "terms": [
+      "Rothschild"
+    ],
+    "severity": "mid",
+    "uuid": "f6593d3e-24fc-4264-a812-3be3cfcff12d"
+  },
+  {
+    "terms": [
+      "Space Lasers"
+    ],
+    "severity": "mid",
+    "uuid": "1ea50060-708a-4ea4-888b-37d47c972bc7"
+  },
+  {
+    "terms": [
+      "Swimming Pool"
+    ],
+    "severity": "low",
+    "uuid": "b220e990-5372-4b79-869c-880ad4e7b9bc"
+  },
+  {
+    "terms": [
+      "TJD"
+    ],
+    "severity": "mid",
+    "uuid": "15dd0ede-3f2d-4692-86ba-b69323c08ac8"
+  },
+  {
+    "terms": [
+      "TZD"
+    ],
+    "severity": "mid",
+    "uuid": "1c859506-2592-468c-9eb7-35fcab6b3bc2"
+  },
+  {
+    "terms": [
+      "The Goyim Know"
+    ],
+    "severity": "mid",
+    "uuid": "033f0c86-c54c-43a7-a1ab-b451408761cc"
+  },
+  {
+    "terms": [
+      "The Happy Merchant"
+    ],
+    "severity": "high",
+    "uuid": "db849283-85d7-478c-adec-b4fffb811107"
+  },
+  {
+    "terms": [
+      "The Jewish Question",
+      "The Jewish Problem"
+    ],
+    "severity": "high",
+    "uuid": "de5007f5-839b-410d-b4d3-050b1d3f5e80"
+  },
+  {
+    "terms": [
+      "Well, Well, Well"
+    ],
+    "severity": "low",
+    "uuid": "dbbdb4ad-959b-49c2-b34e-1cc6ea1dede6"
+  },
+  {
+    "terms": [
+      "Wooden Doors"
+    ],
+    "severity": "high",
+    "uuid": "c0576181-d3c9-4382-83fb-addefdefdd4b"
+  },
+  {
+    "terms": [
+      "WPWW"
+    ],
+    "severity": "high",
+    "uuid": "dbba514e-38cf-41f6-a800-a2345d0777f8"
+  },
+  {
+    "terms": [
+      "You Will Not Replace Us"
+    ],
+    "severity": "high",
+    "uuid": "5f2062f9-50cd-4a5f-a3b9-b02e775109fe"
+  },
+  {
+    "terms": [
+      "ZOG"
+    ],
+    "severity": "mid",
+    "uuid": "f2e5c51a-2551-4f28-99ce-df433ea3bcd7"
+  },
+  {
+    "terms": [
+      "Zyklon B"
+    ],
+    "severity": "high",
+    "uuid": "12c6b865-4e67-4aaf-a6d8-48fa51a588d1"
+  },
+  {
+    "terms": [
+      "\ud83e\ude81"
+    ],
+    "severity": "low",
+    "uuid": "3800244d-5bef-43f2-85b1-d9285c5035e3"
+  },
+  {
+    "terms": [
+      "\ud83d\udc43"
+    ],
+    "severity": "high",
+    "uuid": "4ae5652b-1085-452a-90a5-44d6204ba280"
+  },
+  {
+    "terms": [
+      "\u26a1\ufe0f\u26a1\ufe0f"
+    ],
+    "severity": "high",
+    "uuid": "df30e2a4-d729-4212-bc60-65c0cef1b4e3"
+  },
+  {
+    "terms": [
+      "Christ was a Jew"
+    ],
+    "severity": "low",
+    "uuid": "f1e67b7d-047d-4d5d-8daf-34b698c9cb7c"
+  },
+  {
+    "terms": [
+      "Jesus was Jewish"
+    ],
+    "severity": "low",
+    "uuid": "b35fa005-658a-4270-86c1-07ce835192cb"
+  },
+  {
+    "terms": [
+      "John 7:1"
+    ],
+    "severity": "low",
+    "uuid": "ca4f7776-2591-41fe-871b-daf8958e254e"
+  },
+  {
+    "terms": [
+      "John 8:44"
+    ],
+    "severity": "low",
+    "uuid": "1d0da624-6960-447a-99e3-5b8645472192"
+  },
+  {
+    "terms": [
+      "John 10:31"
+    ],
+    "severity": "low",
+    "uuid": "1308741b-592e-4acc-982f-04f5b977580a"
+  },
+  {
+    "terms": [
+      "Luke 19:11-27"
+    ],
+    "severity": "low",
+    "uuid": "cba5b1ca-76ef-4cef-9127-521ac3219a29"
+  },
+  {
+    "terms": [
+      "Matthew 12:30"
+    ],
+    "severity": "low",
+    "uuid": "887284e5-6cb4-404a-a018-0ac4adcc82c6"
+  },
+  {
+    "terms": [
+      "Matthew 23 (22:33-34)"
+    ],
+    "severity": "low",
+    "uuid": "3bbe44e8-4c72-4fdb-a543-7fb34c3e2c93"
+  },
+  {
+    "terms": [
+      "Pharisee"
+    ],
+    "severity": "low",
+    "uuid": "ec7f229b-3af5-438c-b048-08f5a1e9e783"
+  },
+  {
+    "terms": [
+      "Revelations 2:9 & 3:9"
+    ],
+    "severity": "low",
+    "uuid": "6aba9535-76c1-407c-b081-da38e3160275"
+  },
+  {
+    "terms": [
+      "Simeon"
+    ],
+    "severity": "low",
+    "uuid": "a4488a90-cda0-446a-8994-7fcd67c38eda"
+  },
+  {
+    "terms": [
+      "Simon of Trent"
+    ],
+    "severity": "mid",
+    "uuid": "6a4e9243-58e4-4c4d-9270-5de91c4ccc5b"
+  },
+  {
+    "terms": [
+      "Thessalonians 2:14-16"
+    ],
+    "severity": "low",
+    "uuid": "2098512d-8764-42f9-a0e9-157cc6854b5a"
+  }
 ]

@@ -26,17 +26,27 @@ for (const [index, entry] of parsed.entries()) {
   if (typeof entry !== 'object' || entry === null) {
     fail(`entry ${index} is not an object`);
   }
-  const { word, severity } = entry as { word?: unknown; severity?: unknown };
-  if (typeof word !== 'string' || word.trim() === '') {
-    fail(`entry ${index} has a missing or empty "word"`);
+  const { terms, severity } = entry as {
+    terms?: unknown;
+    severity?: unknown;
+  };
+  if (!Array.isArray(terms) || terms.length === 0) {
+    fail(`entry ${index} has a missing or empty "terms"`);
+  }
+  for (const term of terms) {
+    if (typeof term !== 'string' || term.trim() === '') {
+      fail(`entry ${index} has an empty term in "terms"`);
+    }
+    if (seen.has(term)) fail(`duplicate term "${term}"`);
+    seen.add(term);
   }
   if (typeof severity !== 'string' || !VALID_SEVERITIES.has(severity)) {
-    fail(`entry ${index} ("${word}") has an invalid "severity": ${String(severity)}`);
+    fail(`entry ${index} ("${terms[0]}") has an invalid "severity": ${String(severity)}`);
   }
-  if (seen.has(word)) fail(`duplicate word "${word}"`);
-  seen.add(word);
 }
 
 copyFileSync(SOURCE, EXTENSION_DEST);
 copyFileSync(SOURCE, WEBSITE_DEST);
-console.log(`sync-dictionary: copied ${seen.size} entries to extension/public/words.json and website/data/dictionary.json`);
+console.log(
+  `sync-dictionary: copied ${parsed.length} entries (${seen.size} terms) to extension/public/words.json and website/data/dictionary.json`,
+);

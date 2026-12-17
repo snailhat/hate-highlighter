@@ -8,7 +8,7 @@ Hate Highlighter is two separate projects sharing one source of truth:
 
 - `extension/` — WXT browser extension (Chrome MV3, Firefox MV2) that highlights dictionary terms on webpages via mark.js.
 - `website/` — Hugo static site (PaperMod theme) serving the dictionary and search pages at https://hate-highlighter.sanilhat.com.
-- `dictionary/words.json` at the repo root — the canonical term list (93 entries, `{ word, severity }`), copied into both projects by `extension/scripts/sync-dictionary.ts` on every dev/build/zip run.
+- `dictionary/words.json` at the repo root — the canonical term list (86 entries, `{ terms: string[], severity, uuid }`, alias groups combined), copied into both projects by `extension/scripts/sync-dictionary.ts` on every dev/build/zip run. Editing terms here is the only change needed; validate via `bun run sync:dictionary`.
 
 ## Commands
 

@@ -16,10 +16,10 @@ const window = setupDom();
 const { default: Mark } = await import('mark.js');
 
 const ENTRIES: DictionaryEntry[] = [
-  { word: 'Abie', severity: 'high' },
-  { word: 'Kike', severity: 'high' },
-  { word: 'Globalists', severity: 'mid' },
-  { word: 'Greedy', severity: 'low' },
+  { terms: ['Abie'], severity: 'high' },
+  { terms: ['Kike'], severity: 'high' },
+  { terms: ['Globalists'], severity: 'mid' },
+  { terms: ['Greedy'], severity: 'low' },
 ];
 
 function setupPage(html: string): void {
@@ -77,8 +77,8 @@ describe('content script highlighting', () => {
   it('does not double-count a low term inside an already-marked high phrase', async () => {
     setupPage('<p>How long does it take for Cookie Monster to eat 6 million cookies</p>');
     const counts = await markBySeverity(newMarker(), [
-      { word: 'How long does it take for Cookie Monster to eat 6 million cookies', severity: 'high' },
-      { word: '6 million', severity: 'low' },
+      { terms: ['How long does it take for Cookie Monster to eat 6 million cookies'], severity: 'high' },
+      { terms: ['6 million'], severity: 'low' },
     ]);
     expect(counts).toEqual({ low: 0, mid: 0, high: 1 });
     // No nested <mark> elements, and the surviving mark is the high one
@@ -95,22 +95,55 @@ describe('content script highlighting', () => {
   });
 });
 
+describe('aliases support', () => {
+  it('groups terms into word lists per severity', () => {
+    const entries: DictionaryEntry[] = [
+      { terms: ['Hebe', 'Heeb'], severity: 'high' },
+      { terms: ['Kike'], severity: 'high' },
+      { terms: ['Greedy'], severity: 'low' },
+    ];
+    expect(groupWordsBySeverity(entries)).toEqual({
+      low: ['Greedy'],
+      mid: [],
+      high: ['Hebe', 'Heeb', 'Kike'],
+    });
+  });
+
+  it('highlights all terms with severity most-severe first', async () => {
+    window.document.body.innerHTML = '';
+    setupPage('<p>Hebe said something Heeb-like</p>');
+    const counts = await markBySeverity(newMarker(), [
+      { terms: ['Hebe', 'Heeb'], severity: 'high' },
+    ]);
+    expect(counts).toEqual({ low: 0, mid: 0, high: 2 });
+    const marks = window.document.querySelectorAll('mark');
+    expect(marks.length).toBe(2);
+    for (const mark of marks) {
+      expect(mark.classList.contains(SEVERITY_CLASS.high)).toBe(true);
+    }
+  });
+});
+
 describe('dictionary/words.json', () => {
   const wordsPath = fileURLToPath(new URL('../../dictionary/words.json', import.meta.url));
   const entries = JSON.parse(readFileSync(wordsPath, 'utf8')) as DictionaryEntry[];
 
-  it('is a non-empty array of { word, severity } entries', () => {
+  it('is a non-empty array of { terms, severity } entries', () => {
     expect(Array.isArray(entries)).toBe(true);
     expect(entries.length).toBeGreaterThan(0);
     for (const entry of entries) {
-      expect(typeof entry.word).toBe('string');
-      expect(entry.word.trim().length).toBeGreaterThan(0);
+      expect(Array.isArray(entry.terms)).toBe(true);
+      expect(entry.terms.length).toBeGreaterThan(0);
+      for (const term of entry.terms) {
+        expect(typeof term).toBe('string');
+        expect(term.trim().length).toBeGreaterThan(0);
+      }
       expect(SEVERITIES.includes(entry.severity)).toBe(true);
     }
   });
 
-  it('has no duplicate words', () => {
-    const words = entries.map((e) => e.word);
+  it('has no duplicate terms (including within terms)', () => {
+    const words = entries.flatMap((e) => e.terms);
     expect(new Set(words).size).toBe(words.length);
   });
 

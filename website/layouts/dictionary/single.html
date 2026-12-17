@@ -12,7 +12,7 @@
     <tbody>
       {{ range .Site.Data.dictionary }}
       <tr>
-        <td>{{ .word }}</td>
+        <td>{{ delimit .terms ", " }}</td>
         <td>{{ .severity }}</td>
       </tr>
       {{ end }}
