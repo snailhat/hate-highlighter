@@ -3,6 +3,8 @@ name: Test & Release
 on:
   push:
     branches: [main]
+    paths:
+      - extension/**
 
 permissions:
   contents: write
