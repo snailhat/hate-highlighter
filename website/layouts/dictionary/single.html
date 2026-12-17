@@ -1,0 +1,42 @@
+{{ define "main" }}
+<div class="content">
+  <h1>{{ .Title }}</h1>
+
+  <table class="dictionary-table">
+    <thead>
+      <tr>
+        <th>Word</th>
+        <th>Severity</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Site.Data.dictionary }}
+      <tr>
+        <td>{{ .word }}</td>
+        <td>{{ .severity }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .dictionary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  .dictionary-table th,
+  .dictionary-table td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .dictionary-table th {
+    background-color: var(--entry);
+  }
+  .dictionary-table tbody tr:nth-child(even) {
+    background-color: var(--code-bg);
+  }
+</style>
+{{ end }}
