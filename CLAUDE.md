@@ -8,13 +8,27 @@ Hate Highlighter is two separate projects sharing one source of truth:
 
 - `extension/` — WXT browser extension (Chrome MV3, Firefox MV2) that highlights dictionary terms on webpages via mark.js.
 - `website/` — Hugo static site (PaperMod theme) serving the dictionary and search pages at https://hate-highlighter.sanilhat.com.
-- `dictionary/words.json` at the repo root — the canonical term list (86 entries, `{ terms: string[], severity, uuid }`, alias groups combined), copied into both projects by `extension/scripts/sync-dictionary.ts` on every dev/build/zip run. Editing terms here is the only change needed; validate via `bun run sync:dictionary`.
+- `dictionary/words.json` at the repo root — the canonical term list, copied into both projects by `extension/scripts/sync-dictionary.ts` on every dev/build/zip run. Editing terms here is the only change needed; validate via `bun run sync:dictionary` (run from `extension/`).
 
-The dictionary itself: `dictionary/words.json` entries are `{ "word": string, "severity": "low" | "mid" | "high" }`. Editing terms here is the only change needed; `scripts/sync-dictionary.ts` validates schema and duplicates, then copies to `extension/public/words.json` and `website/data/dictionary.json`. Never edit those two copies directly.
+## Vision
+
+A central dictionary of hate speech with descriptions and links to sources, consumed by:
+- a browser extension that highlights hate speech on webpages and shows per-term info in a popup when hovering over a highlighted term,
+- a website where the dictionary is browsable per term, with a working search function.
+
+## Current state vs the vision
+
+**Dictionary** ✅ Central source of truth exists. Each entry is `{ terms: string[], severity: "low" | "mid" | "high", uuid?: string }` (alias terms grouped together, one uuid per entry). `sync-dictionary.ts` validates schema + duplicates, then copies to `extension/public/words.json` and `website/data/dictionary.json`. Never edit those two copies directly.
+
+**Extension** ✅ Highlighting works: content script fetches `words.json`, marks terms most-severe-first so longer high-severity phrases win over contained lower-severity terms, writes per-severity counts to storage, updates the tab badge, and the popup renders low/mid/high counts. ❌ No per-term information yet — hovering over a highlighted term does not surface its description or source link (the vision's "provide information about it in a popup").
+
+**Website** ✅ Dictionary page renders the full list as a table (Word, Severity). ❌ No per-term page (no description/source per term); the search page (`content/search.md`) is a stub with PaperMod's disabled demo search box, not a real working search.
+
+These gaps are tracked for future work: extending the entry schema with `description`/`source_url`, adding per-term info to the extension popup, and adding per-term pages + working search to the website.
 
 ## Commands
 
-The package manager is `bun` (lockfile committed).
+The package manager is `bun` (lockfile committed). The extension `package.json` lives in `extension/`, so run extension commands from that directory:
 
 - `bun install` — install dependencies (CI uses `bun install --frozen-lockfile`).
 - `bun run sync:dictionary` — validate and sync the dictionary to both projects.
