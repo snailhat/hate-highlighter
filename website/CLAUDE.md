@@ -20,18 +20,6 @@ Run inside `website/`:
 - `layouts/dictionary/single.html` — renders `{{ .Site.Data.dictionary }}` as a table (Word, Severity).
 - `data/dictionary.json` — synced copy of the canonical `dictionary/words.json` at the repo root; do not edit directly.
 
-## Dictionary
-
-The canonical term list is at `dictionary/words.json` at the repo root. Editing terms there is the only change needed; `scripts/sync-dictionary.ts` validates schema and duplicates, then copies to `extension/public/words.json` and `website/data/dictionary.json`. Never edit those two copies directly.
-
 ## Commit messages
 
-When writing commit messages, follow the [semantic versioning / conventional commits](https://conventionalcommits.org/) format:
-
-```
-<type>(<scope>): <subject>
-```
-
-Valid `type` values: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
-
-The `scope` should describe the website area affected (e.g. `layouts`, `content`, `data`, `i18n`).
+Commit messages follow the conventional commits format described in the root `CLAUDE.md`. For this area, the scope should describe the website part affected, e.g. `layouts`, `content`, `data`, `i18n`.

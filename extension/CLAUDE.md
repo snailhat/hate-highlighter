@@ -22,9 +22,9 @@ All commands below run inside `extension/`. The package manager is `bun` (lockfi
 - `bun test` — run all unit tests with bun test (happy-dom).
 - `bun test entrypoints/...` — positional args work: `bun test tests/content.test.ts` runs a single file; `bun test -r <name regex>` runs matching tests.
 
-## Architecture
+CI validates TypeScript (`bun run compile`) and code style (`bun run lint`) — ensure your changes pass both before committing.
 
-**Extension** (`extension/`):
+## Architecture
 
 - `wxt.config.ts` — manifest config; `words.json` is a web-accessible resource, `storage` permission, Firefox gecko id `hate-highlighter@snailhat.com`.
 - `entrypoints/content.ts` — content script (`<all_urls>`, `document_idle`). Fetches `words.json`, highlights matches with `mark.js` via `markBySeverity`, writes per-severity counts to browser storage, then sends `UPDATE_BADGE` to the background script.
@@ -34,26 +34,6 @@ All commands below run inside `extension/`. The package manager is `bun` (lockfi
 - `utils/severity.ts` — `Severity` type, count aggregation, storage read/write.
 - `tests/` — `content.test.ts` (marking logic + `words.json` validation), `badge.test.ts`, `popup.test.ts`; `setup-dom.ts` provides happy-dom globals for mark.js.
 
-## Dictionary
-
-The canonical term list is at `dictionary/words.json` at the repo root. Editing terms here is the only change needed; `scripts/sync-dictionary.ts` validates schema and duplicates, then copies to `extension/public/words.json` and `website/data/dictionary.json`. Never edit those two copies directly.
-
 ## Commit messages
 
-When writing commit messages, follow the [semantic versioning / conventional commits](https://conventionalcommits.org/) format:
-
-```
-<type>(<scope>): <subject>
-```
-
-Valid `type` values: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
-
-The `scope` should describe the extension area affected (e.g. `content`, `popup`, `background`, `dictionary`, `utils`).
-
-Commit messages **must** end with:
-
-```
-Co-Authored-By: Claude Code <noreply@anthropic.com>
-```
-
-Ensure changes pass `bun run compile` (`tsc --noEmit`) and `bun run lint` before committing.
+Commit messages follow the conventional commits format described in the root `CLAUDE.md`. For this area, the scope should describe the extension part affected, e.g. `content`, `popup`, `background`, `utils`, `tests`.
