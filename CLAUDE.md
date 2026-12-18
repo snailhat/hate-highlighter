@@ -53,3 +53,30 @@ The dictionary itself: `dictionary/words.json` entries are `{ "word": string, "s
 ## CI
 
 `.github/workflows/test-release.yml`: on push to `main`, runs `bun install --frozen-lockfile`, `bun run lint`, `bun run compile`, `bun test`, then release-please. `publish.yml`: on GitHub release publication, builds Chrome + Firefox zips and submits to Firefox Add-ons.
+
+## Commit messages
+
+When writing commit messages, follow the [semantic versioning / conventional commits](https://conventionalcommits.org/) format:
+
+```
+<type>(<scope>): <subject>
+```
+
+Valid `type` values:
+- `feat` — new feature
+- `fix` — bug fix
+- `docs` — documentation changes
+- `style` — formatting, missing semi-colons, etc. (no side effect)
+- `refactor` — refactoring production code
+- `test` — adding missing tests or correcting existing tests
+- `chore` — maintenance tasks, build tool changes, package manager config
+
+The `scope` is optional but should describe the area of the codebase affected (e.g. `extension`, `website`, `dictionary`, `tests`).
+
+Commit messages **must** end with the following attribution line (as specified in the system reminder):
+
+```
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+```
+
+The `bun run compile` (`tsc --noEmit`) step in CI will validate TypeScript, and `bun run lint` validates code style — ensure your changes pass both before committing.
