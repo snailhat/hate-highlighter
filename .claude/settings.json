@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun --version)",
+      "Bash(bun install*)",
+      "Bash(bun run sync:dictionary)",
+      "Bash(bun run dev*)",
+      "Bash(bun run build*)",
+      "Bash(bun run zip*)",
+      "Bash(bun run publish)",
+      "Bash(bun run compile)",
+      "Bash(bun run lint)",
+      "Bash(bun test*)",
+      "Bash(hugo --version)",
+      "Bash(hugo*)",
+      "Bash(git status)",
+      "Bash(git branch*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(gh issue*)",
+      "Bash(gh pr*)",
+      "Bash(gh repo*)",
+      "Bash(gh release*)",
+      "mcp__plugin_github_github__*",
+      "Read(//Users/tom/Documents/hate-highlighter/**)",
+      "Glob(//Users/tom/Documents/hate-highlighter/**)",
+      "Grep(//Users/tom/Documents/hate-highlighter/**)",
+      "Task(*)"
+    ],
+    "deny": [],
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "file=$(jq -r '.tool_input.file_path'); case \"$file\" in *.ts|*.tsx) (cd extension && bun run lint --quiet) 2>/dev/null || true;; esac",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
+  }
+}
