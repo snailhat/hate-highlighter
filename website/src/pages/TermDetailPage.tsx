@@ -1,8 +1,10 @@
 import { useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { loadDictionary } from '../data';
 import { findEntryByUuid } from '../types';
 import { SeverityBadge } from '../components/SeverityBadge';
+import { Card, CardContent, CardTitle } from '../components/ui/card';
 
 export function TermDetailPage() {
   const { uuid } = useParams<{ uuid: string }>();
@@ -22,57 +24,80 @@ export function TermDetailPage() {
 
   if (error) return (
     <div className="page">
-      <h1>Term not found</h1>
-      <p>{error}</p>
-      <p><a href="/dictionary">Back to dictionary</a></p>
+      <Card>
+        <CardTitle>Term not found</CardTitle>
+        <CardContent>
+          <p>{error}</p>
+          <Link to="/dictionary">Back to dictionary</Link>
+        </CardContent>
+      </Card>
     </div>
   );
 
   if (!entry) return (
     <div className="page">
-      <h1>Loading…</h1>
+      <Card>
+        <CardTitle>Loading…</CardTitle>
+      </Card>
     </div>
   );
+
+  const severityText =
+    entry.severity === 'high'
+      ? 'Explicit slur, extremist slogan/symbol, or Holocaust mockery.'
+      : entry.severity === 'mid'
+        ? 'Dog whistle or coded conspiracy reference.'
+        : 'Ordinary word whose hatefulness depends on context.';
 
   return (
     <div className="page">
       <header className="page-header">
-        <h1>{entry.terms.join(', ')}</h1>
-        <div className="term-meta">
-          <span className="uuid">UUID: {entry.uuid}</span>
+        <div className="flex items-center gap-4 flex-wrap">
+          <h1>{entry.terms.join(', ')}</h1>
           <SeverityBadge severity={entry.severity} />
         </div>
+        <p className="text-sm text-muted-foreground">UUID: {entry.uuid}</p>
       </header>
 
-      <section className="term-terms">
-        <h2>Tracked terms</h2>
-        <ul>
-          {entry.terms.map((term, i) => (
-            <li key={i}>{term}</li>
-          ))}
-        </ul>
-      </section>
+      <Card>
+        <CardTitle>Tracked terms</CardTitle>
+        <CardContent className="space-y-2">
+          <ul className="list-disc pl-5 space-y-1 text-sm">
+            {entry.terms.map((term) => (
+              <li key={term}>{term}</li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
 
-      <section className="term-description">
-        <h2>About</h2>
-        <p>
-          This entry is rated <strong>{entry.severity}</strong> severity.{' '}
-          {entry.severity === 'high'
-            ? 'Explicit slur, extremist slogan/symbol, or Holocaust mockery.'
-            : entry.severity === 'mid'
-              ? 'Dog whistle or coded conspiracy reference.'
-              : 'Ordinary word whose hatefulness depends on context.'}
-        </p>
-        <p>
-          View the source entry in{' '}
-          <a href="https://github.com/snailhat/hate-highlighter/blob/main/dictionary/words.json" target="_blank" rel="noopener noreferrer">
-            dictionary/words.json
-          </a>
-          .
-        </p>
-      </section>
+      <Card className="mt-4">
+        <CardTitle>About</CardTitle>
+        <CardContent className="space-y-2">
+          <p className="text-sm">
+            This entry is rated{' '}
+            <strong className="text-foreground">{entry.severity}</strong> severity.
+            {severityText}
+          </p>
+          <p className="text-sm">
+            View the source entry in{' '}
+            <a
+              href="https://github.com/snailhat/hate-highlighter/blob/main/dictionary/words.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              dictionary/words.json
+            </a>
+            .
+          </p>
+        </CardContent>
+      </Card>
 
-      <p className="back-link"><a href="/dictionary">&larr; Back to dictionary</a></p>
+      <p className="mt-6">
+        <Link to="/dictionary" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
+          &larr; Back to dictionary
+        </Link>
+      </p>
     </div>
   );
 }

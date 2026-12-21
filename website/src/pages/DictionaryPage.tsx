@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../components/ui/table';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
 import { SeverityBadge } from '../components/SeverityBadge';
 import type { DictionaryRow } from '../types';
 
@@ -19,50 +30,58 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
   return (
     <div className="page">
       <header className="page-header">
-        <h1>Dictionary</h1>
-        <p className="subtitle">
-          All {rows.length} tracked terms, grouped by severity. Use the search box to filter.
-        </p>
+        <div className="flex flex-col gap-2">
+          <h1>Dictionary</h1>
+          <p className="subtitle">
+            All {rows.length} tracked terms. Use the search box to filter.
+          </p>
+        </div>
       </header>
 
       <div className="toolbar">
-        <input
-          className="search-input"
-          type="text"
+        <Label htmlFor="search-input">Search</Label>
+        <Input
+          id="search-input"
           placeholder="Search terms…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          className="flex-1 min-w-0"
         />
         <p className="result-count">
           {filtered.length} of {rows.length} terms
         </p>
       </div>
 
-      <table className="dictionary-table">
-        <thead>
-          <tr>
-            <th>Term</th>
-            <th>Severity</th>
-            <th>Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filtered.map((row) => (
-            <tr key={`${row.uuid}-${row.term}`}>
-              <td className="term-cell">{row.term}</td>
-              <td>
-                <SeverityBadge severity={row.severity} />
-              </td>
-              <td>
-                <Link to={`/term/${row.uuid}`}>View</Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      {filtered.length === 0 && (
-        <div className="empty">No terms match your search.</div>
+      {filtered.length > 0 ? (
+        <div className="table-wrapper">
+          <Table>
+            <TableCaption>Dictionary terms</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-1/2">Term</TableHead>
+                <TableHead className="w-1/6">Severity</TableHead>
+                <TableHead className="w-1/3">Details</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filtered.map((row) => (
+                <TableRow key={`${row.uuid}-${row.term}`}>
+                  <TableCell className="font-medium">{row.term}</TableCell>
+                  <TableCell>
+                    <SeverityBadge severity={row.severity} />
+                  </TableCell>
+                  <TableCell>
+                    <Link to={`/term/${row.uuid}`}>View</Link>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      ) : (
+        <div className="empty-state">
+          <p>No terms match your search.</p>
+        </div>
       )}
     </div>
   );

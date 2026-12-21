@@ -7,6 +7,7 @@ import { loadDictionary } from './data';
 import { flattenDictionary } from './types';
 import { useEffect, useState } from 'react';
 import type { DictionaryEntry } from './types';
+import { ThemeProvider } from './components/theme-provider';
 
 function AppContent() {
   const [entries, setEntries] = useState<readonly DictionaryEntry[] | null>(null);
@@ -33,12 +34,14 @@ function AppContent() {
 
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/dictionary" element={<DictionaryPage rows={rows} />} />
-        <Route path="/term/:uuid" element={<TermDetailPage />} />
-      </Routes>
+      <ThemeProvider>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/dictionary" element={<DictionaryPage rows={rows} />} />
+          <Route path="/term/:uuid" element={<TermDetailPage />} />
+        </Routes>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }
