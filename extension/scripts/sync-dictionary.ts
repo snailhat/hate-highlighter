@@ -11,7 +11,8 @@ import { SEVERITIES } from '../utils/dictionary';
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const SOURCE = resolve(SCRIPT_DIR, '../../dictionary/words.json');
 const EXTENSION_DEST = resolve(SCRIPT_DIR, '../public/words.json');
-const WEBSITE_DEST = resolve(SCRIPT_DIR, '../../website/data/dictionary.json');
+// The React website serves the dictionary from public/words.json.
+const WEBSITE_PUBLIC_DEST = resolve(SCRIPT_DIR, '../../website/public/words.json');
 const VALID_SEVERITIES = new Set<string>(SEVERITIES);
 
 function fail(message: string): never {
@@ -46,7 +47,9 @@ for (const [index, entry] of parsed.entries()) {
 }
 
 copyFileSync(SOURCE, EXTENSION_DEST);
-copyFileSync(SOURCE, WEBSITE_DEST);
+// Also copy to the React website's public folder, so /words.json is served
+// as a static asset at gh-pages deployment time.
+copyFileSync(SOURCE, WEBSITE_PUBLIC_DEST);
 console.log(
-  `sync-dictionary: copied ${parsed.length} entries (${seen.size} terms) to extension/public/words.json and website/data/dictionary.json`,
+  `sync-dictionary: copied ${parsed.length} entries (${seen.size} terms) to extension/public/words.json and website/public/words.json`,
 );

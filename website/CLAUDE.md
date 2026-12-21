@@ -4,34 +4,45 @@ This file provides guidance to Claude Code when working with code in the `websit
 
 ## Repository overview
 
-Hugo static site (PaperMod theme) serving the dictionary and search pages at https://hate-highlighter.sanilhat.com.
+Hate Highlighter companion website — a React + Vite SPA that serves the dictionary, search, and per-term detail pages at https://hate-highlighter.snailhat.com, deployed to GitHub Pages.
 
-## Vision
+## Tech stack
 
-A browsable dictionary website with per-term pages showing descriptions, severity, source links, and a working search function across all terms.
+- **Framework**: React 19 with `react-router-dom` for client-side routing
+- **Build tool**: Vite 6 (bundles to `dist/`, deployed to `gh-pages` via GitHub Actions)
+- **Package manager**: `bun` (lockfile committed)
+- **Data**: `public/words.json`, synced from `dictionary/words.json` at the repo root by `extension/scripts/sync-dictionary.ts`
 
-## Current state vs the vision
+## Commands (run inside `website/`)
 
-**Dictionary data** ✅ `data/dictionary.json` is a synced copy of `dictionary/words.json` at the repo root (do not edit directly). `sync-dictionary.ts` copies it on every dev/build/zip run from `extension/`.
-
-**Dictionary page** ✅ Hugo template `layouts/dictionary/single.html` renders the full dictionary as a table of Word + Severity. ❌ No per-term page with full context (description, source links) — currently a flat list. The vision is a dedicated page for each term with description/source links.
-
-**Search page** ❌ `content/search.md` has a stub using PaperMod's disabled demo search box; there is no real search index across the dictionary. The vision is a working fuzzy/semantic search across all terms. Hover info for highlighted terms on webpages is the extension's responsibility, not the website.
-
-## Commands
-
-Run inside `website/`:
-
-- `hugo server` — local dev server (requires Hugo installed).
-- `hugo` — build the static site into `public/`.
+- `bun install` — install dependencies (CI uses `bun install --frozen-lockfile`).
+- `bun run dev` — start the Vite dev server.
+- `bun run build` — build the static site into `dist/`.
+- `bun run preview` — preview the production build locally.
+- `bun run typecheck` — run `tsc --noEmit`.
 
 ## Architecture
 
-- `hugo.yaml` has profile mode enabled with Firefox/Chrome buttons and social icons.
-- `content/dictionary.md` and `content/search.md` — dictionary and search pages.
-- `layouts/dictionary/single.html` — renders `{{ .Site.Data.dictionary }}` as a table (Word, Severity).
-- `data/dictionary.json` — synced copy of the canonical `dictionary/words.json` at the repo root; do not edit directly.
+- `src/main.tsx` — React entrypoint, renders `<App />`.
+- `src/App.tsx` — `react-router-dom` routes: `/` (Home), `/dictionary` (table + search), `/term/:uuid` (per-term detail).
+- `src/pages/HomePage.tsx` — hero + marketplace links (Firefox Add-on, Chrome Extension).
+- `src/pages/DictionaryPage.tsx` — table of all terms with severity coloring, client-side search filter.
+- `src/pages/TermDetailPage.tsx` — detail page for a single term (looked up by uuid from `/words.json`).
+- `src/components/SeverityBadge.tsx` — colored severity pill.
+- `src/components/Navbar.tsx` — top navigation with marketplace links.
+- `src/data.ts` — fetches `/words.json` (the site's JSON endpoint).
+- `src/types.ts` — `Severity`, `DictionaryEntry`, helper `flattenDictionary`, `findEntryByUuid`.
+- `public/words.json` — static dictionary endpoint (`/words.json`), synced from `dictionary/words.json`.
+- `public/CNAME` — custom domain (`hate-highlighter.snailhat.com`).
+- `public/404.html` — SPA fallback so GitHub Pages serves `index.html` for deep links.
+
+## Deployment
+
+Pushing to `main` triggers `.github/workflows/publish-website.yml`:
+1. `bun install --frozen-lockfile`
+2. `bun run build` (Vite → `dist/`)
+3. Upload `dist/` as GitHub Pages artifact, then deploy to `github-pages` environment.
 
 ## Commit messages
 
-Commit messages follow the conventional commits format described in the root `CLAUDE.md`. For this area, the scope should describe the website part affected, e.g. `layouts`, `content`, `data`, `i18n`.
+Commit messages follow the conventional commits format described in the root `CLAUDE.md`. For this area, the scope should describe the website part affected, e.g. `website`, `vite`, `data`.
