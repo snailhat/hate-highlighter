@@ -588,7 +588,8 @@
     ],
     "severity": "low",
     "uuid": "dbbdb4ad-959b-49c2-b34e-1cc6ea1dede6",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library"
+    "description": "Anti-black and antisemitic dog whistle used as a sarcastic catchphrase, often spammed in comments on social media videos about Black people or Judaism.",
+    "source_url": "https://rationalwiki.org/wiki/Alt-right_glossary"
   },
   {
     "terms": [
@@ -637,27 +638,30 @@
   },
   {
     "terms": [
-      "\ud83e\ude81"
+      "🪁"
     ],
     "severity": "low",
     "uuid": "3800244d-5bef-43f2-85b1-d9285c5035e3",
+    "description": "Kite emoji; used in various online contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
     "terms": [
-      "\ud83d\udc43"
+      "👃"
     ],
     "severity": "high",
     "uuid": "4ae5652b-1085-452a-90a5-44d6204ba280",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library"
+    "description": "Used as an antisemitic dog whistle based on the stereotype that Jewish people have large noses.",
+    "source_url": "https://rationalwiki.org/wiki/Alt-right_glossary"
   },
   {
     "terms": [
-      "\u26a1\ufe0f\u26a1\ufe0f"
+      "⚡️⚡️"
     ],
     "severity": "high",
     "uuid": "df30e2a4-d729-4212-bc60-65c0cef1b4e3",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library"
+    "description": "Represents the Nazi SS insignia (SS bolts), an extremist symbol.",
+    "source_url": "https://rationalwiki.org/wiki/Alt-right_glossary"
   },
   {
     "terms": [
@@ -665,6 +669,7 @@
     ],
     "severity": "low",
     "uuid": "f1e67b7d-047d-4d5d-8daf-34b698c9cb7c",
+    "description": "Refers to the Jewish ethnicity of Jesus; used in religious and cultural discussions.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -673,6 +678,7 @@
     ],
     "severity": "low",
     "uuid": "b35fa005-658a-4270-86c1-07ce835192cb",
+    "description": "Refers to the Jewish ethnicity of Jesus; used in religious and cultural discussions.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -681,6 +687,7 @@
     ],
     "severity": "low",
     "uuid": "ca4f7776-2591-41fe-871b-daf8958e254e",
+    "description": "New Testament verse in which Jesus avoids Judea because Jewish leaders were seeking to kill him; cited in antisemitic contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -689,6 +696,7 @@
     ],
     "severity": "low",
     "uuid": "1d0da624-6960-447a-99e3-5b8645472192",
+    "description": "New Testament verse in which Jesus tells Jewish opponents they belong to their father, the devil; frequently cited by antisemites.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -697,6 +705,7 @@
     ],
     "severity": "low",
     "uuid": "1308741b-592e-4acc-982f-04f5b977580a",
+    "description": "New Testament verse in which Jewish opponents pick up stones to stone Jesus; cited in antisemitic contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -705,6 +714,7 @@
     ],
     "severity": "low",
     "uuid": "cba5b1ca-76ef-4cef-9127-521ac3219a29",
+    "description": "New Testament parable of the minas containing language about enemies being slain; cited in various contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -713,6 +723,7 @@
     ],
     "severity": "low",
     "uuid": "887284e5-6cb4-404a-a018-0ac4adcc82c6",
+    "description": "New Testament verse stating \"whoever is not with me is against me\"; cited in various contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -721,6 +732,7 @@
     ],
     "severity": "low",
     "uuid": "3bbe44e8-4c72-4fdb-a543-7fb34c3e2c93",
+    "description": "New Testament passage in which Jesus criticizes the Pharisees as a \"brood of vipers\"; cited in antisemitic contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -729,6 +741,7 @@
     ],
     "severity": "low",
     "uuid": "ec7f229b-3af5-438c-b048-08f5a1e9e783",
+    "description": "Member of a Jewish sect in the Second Temple period; sometimes used as an antisemitic slur implying hypocrisy.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -737,6 +750,7 @@
     ],
     "severity": "low",
     "uuid": "6aba9535-76c1-407c-b081-da38e3160275",
+    "description": "New Testament verses referring to a \"synagogue of Satan\"; used by Christian Identity and antisemitic movements.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -745,6 +759,7 @@
     ],
     "severity": "low",
     "uuid": "a4488a90-cda0-446a-8994-7fcd67c38eda",
+    "description": "Biblical figure, son of Jacob and father of the Tribe of Simeon; referenced in religious texts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   },
   {
@@ -753,7 +768,8 @@
     ],
     "severity": "mid",
     "uuid": "6a4e9243-58e4-4c4d-9270-5de91c4ccc5b",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library"
+    "description": "Subject of a 1475 blood libel in which the disappearance of a boy was falsely blamed on the Jewish community of Trent, leading to torture and executions.",
+    "source_url": "https://en.wikipedia.org/wiki/Simon_of_Trent"
   },
   {
     "terms": [
@@ -761,6 +777,7 @@
     ],
     "severity": "low",
     "uuid": "2098512d-8764-42f9-a0e9-157cc6854b5a",
+    "description": "New Testament passage referring to \"the Jews\" who \"killed the Lord Jesus\"; used in antisemitic contexts.",
     "source_url": "https://www.dogwhistles.org/dogwhistle-library"
   }
 ]
