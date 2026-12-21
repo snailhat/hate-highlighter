@@ -7,14 +7,10 @@ const MARKETPLACES = [
     url: 'https://addons.mozilla.org/en-GB/firefox/addon/hate-highlighter/',
     logo: (
       <svg
-        width="16"
-        height="16"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        fill="#F59E0B"
         aria-hidden="true"
       >
         <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9" />
@@ -28,10 +24,10 @@ const MARKETPLACES = [
     url: 'https://chrome.google.com/webstore', // populated once published
     logo: (
       <svg
-        width="16"
-        height="16"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
-        fill="currentColor"
+        fill="#4B72E3"
         aria-hidden="true"
       >
         <circle cx="12" cy="12" r="9" />
@@ -74,7 +70,7 @@ export function HomePage() {
                     aria-label={m.name}
                   >
                     {m.logo}
-                    <span>{m.name}</span>
+                    <span className="hidden sm:inline">{m.name}</span>
                   </a>
                 ))}
               </div>
