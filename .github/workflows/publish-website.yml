@@ -30,9 +30,11 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
+        working-directory: website
         run: bun install --frozen-lockfile
 
       - name: Build with Vite
+        working-directory: website
         run: bun run build
 
       - name: Upload Pages artifact
