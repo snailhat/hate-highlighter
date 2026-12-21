@@ -9,6 +9,10 @@ export interface DictionaryEntry {
   terms: readonly string[];
   severity: Severity;
   uuid?: string;
+  /** Human-readable description of the term and its significance. */
+  description?: string;
+  /** URL linking to a reference or source for this term. */
+  source_url?: string;
 }
 
 /**

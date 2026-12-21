@@ -27,9 +27,11 @@ for (const [index, entry] of parsed.entries()) {
   if (typeof entry !== 'object' || entry === null) {
     fail(`entry ${index} is not an object`);
   }
-  const { terms, severity } = entry as {
+  const { terms, severity, description, source_url } = entry as {
     terms?: unknown;
     severity?: unknown;
+    description?: unknown;
+    source_url?: unknown;
   };
   if (!Array.isArray(terms) || terms.length === 0) {
     fail(`entry ${index} has a missing or empty "terms"`);
@@ -43,6 +45,12 @@ for (const [index, entry] of parsed.entries()) {
   }
   if (typeof severity !== 'string' || !VALID_SEVERITIES.has(severity)) {
     fail(`entry ${index} ("${terms[0]}") has an invalid "severity": ${String(severity)}`);
+  }
+  if (description !== undefined && (typeof description !== 'string' || description.trim() === '')) {
+    fail(`entry ${index} ("${terms[0]}") has an invalid "description": expected a non-empty string`);
+  }
+  if (source_url !== undefined && (typeof source_url !== 'string' || source_url.trim() === '')) {
+    fail(`entry ${index} ("${terms[0]}") has an invalid "source_url": expected a non-empty string`);
   }
 }
 

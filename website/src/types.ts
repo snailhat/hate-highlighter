@@ -8,6 +8,10 @@ export interface DictionaryEntry {
   terms: string[];
   severity: Severity;
   uuid?: string;
+  /** Human-readable description of the term and its significance. */
+  description?: string;
+  /** URL linking to a reference or source for this term. */
+  source_url?: string;
 }
 
 /** Look up a single entry by uuid, used by the per-term detail page. */
