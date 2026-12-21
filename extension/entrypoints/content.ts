@@ -1,5 +1,5 @@
 import Mark from 'mark.js';
-import { markBySeverity, type DictionaryEntry } from '@/utils/dictionary';
+import { markBySeverity } from '@/utils/dictionary';
 import { setSeverityCounts } from '@/utils/severity';
 import { buildTermLookup, createTooltip, attachTermHoverListeners } from '@/utils/tooltip';
 import './style.css';
