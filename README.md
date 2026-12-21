@@ -32,11 +32,12 @@ To create a toolkit that helps people identify and understand hateful speech acr
 ### Companion Website
 
 - **Purpose**: Dictionary of hate speech terms, search functionality, and educational context about identified phrases.
-- **Tech**: Hugo static site with PaperMod theme, deployed at `https://hate-highlighter.sanilhat.com`.
+- **Tech**: React + Vite SPA, deployed at `https://hate-highlighter.snailhat.com` via GitHub Pages.
 - **Pages**:
-  - **Dictionary**: Full list of tracked terms with explanations
-  - **Search**: Fuzzy search across the dictionary
-- **Configuration**: `website/hugo.yaml` — site metadata, profile mode, social icons, addon links.
+  - **Home**: hero section + marketplace install links
+  - **Dictionary**: full table of tracked terms with severity coloring + client-side search
+  - **Term detail**: per-entry page reached via `/term/<uuid>`
+- **Configuration**: `website/package.json` + `website/vite.config.ts`; marketplace links in `website/src/pages/HomePage.tsx` and `website/src/components/Navbar.tsx`.
 
 ### Dictionary
 
@@ -54,9 +55,10 @@ To create a toolkit that helps people identify and understand hateful speech acr
   │  ├─ utils/            # severity storage logic
   │  ├─ tests/            # unit tests
   │  └─ wxt.config.ts     # manifest config
-  ├─ website/             # Hugo companion site
-  │  ├─ content/          # markdown pages (dictionary, search)
-  │  └─ themes/PaperMod   # Hugo theme submodule
+  ├─ website/             # React companion site
+  │  ├─ src/              # React source (pages, components)
+  │  ├─ public/           # static assets incl. words.json
+  │  └─ vite.config.ts    # Vite build config
   ├─ dictionary/          # words.json — the hate speech term list
   └─ README.md            # ← this file
 ```
@@ -66,8 +68,8 @@ To create a toolkit that helps people identify and understand hateful speech acr
 ## Development Notes
 
 - The extension and website are separate projects sharing the same dictionary data.
-- Website is a Hugo submodule (`website/themes/PaperMod`); run `hugo` inside `website/` to build.
-- Add new terms to `dictionary/words.json`; `bun run build` (from `extension/`) automatically syncs it to `extension/public/words.json` via `scripts/sync-dictionary.ts`, which also validates the schema.
+- Add new terms to `dictionary/words.json`; `bun run build` (from `extension/`) automatically syncs it to `extension/public/words.json` and `website/public/words.json` via `scripts/sync-dictionary.ts`, which also validates the schema.
+- Website dev/build: run `bun install`, `bun run dev` / `bun run build` inside `website/`.
 - Severity counts in the popup are persisted via Chrome/Firefox storage API.
 
 ---

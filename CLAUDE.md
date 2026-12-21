@@ -1,55 +1,63 @@
-# CLAUDE.md
+# CLAUDE.md (Root)
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides repository-wide guidance to Claude Code (claude.ai/code). Subdirectory-specific guidance lives in `extension/CLAUDE.md` and `website/CLAUDE.md`.
 
 ## Repository overview
 
 Hate Highlighter is two separate projects sharing one source of truth:
 
 - `extension/` — WXT browser extension (Chrome MV3, Firefox MV2) that highlights dictionary terms on webpages via mark.js.
-- `website/` — Hugo static site (PaperMod theme) serving the dictionary and search pages at https://hate-highlighter.sanilhat.com.
-- `dictionary/words.json` at the repo root — the canonical term list (86 entries, `{ terms: string[], severity, uuid }`, alias groups combined), copied into both projects by `extension/scripts/sync-dictionary.ts` on every dev/build/zip run. Editing terms here is the only change needed; validate via `bun run sync:dictionary`.
+- `website/` — React + Vite SPA serving the dictionary, search, and per-term detail pages at https://hate-highlighter.snailhat.com.
+- `dictionary/words.json` at the repo root — the canonical term list, copied into both projects by `extension/scripts/sync-dictionary.ts` on every dev/build/zip run. Editing terms here is the only change needed; validate via `bun run sync:dictionary` (run from `extension/`).
+
+## Vision
+
+A central dictionary of hate speech with descriptions and links to sources, consumed by:
+- a browser extension that highlights hate speech on webpages and shows per-term info in a popup when hovering over a highlighted term,
+- a website where the dictionary is browsable per term, with a working search function.
+
+## Current state vs the vision
+
+**Dictionary** ✅ Central source of truth exists. Each entry is `{ terms: string[], severity: "low" | "mid" | "high", uuid?: string }` (alias terms grouped together, one uuid per entry). `sync-dictionary.ts` validates schema + duplicates, then copies to `extension/public/words.json` and `website/public/words.json`. Never edit those two copies directly.
+
+**Extension** ✅ Highlighting works: content script fetches `words.json`, marks terms most-severe-first so longer high-severity phrases win over contained lower-severity terms, writes per-severity counts to storage, updates the tab badge, and the popup renders low/mid/high counts. ❌ No per-term information yet — hovering over a highlighted term does not surface its description or source link (the vision's "provide information about it in a popup").
+
+**Website** ✅ Dictionary page renders the full list as a table (Word, Severity) with a working client-side search filter. ✅ Per-term detail pages exist (one route per entry uuid). ❌ No description/source per term (tracked in #7); the search is keyword-filtering only, not fuzzy.
+
+These gaps are tracked for future work: extending the entry schema with `description`/`source_url`, adding per-term info to the extension popup, and adding per-term pages + working search to the website.
 
 ## Commands
 
-All commands below run inside `extension/` unless noted. The package manager is `bun` (lockfile committed).
+The package manager is `bun` (lockfile committed). The extension `package.json` lives in `extension/`, so run extension commands from that directory:
 
 - `bun install` — install dependencies (CI uses `bun install --frozen-lockfile`).
-- `bun run dev` — dev build with watch; starts `wxt`, syncs the dictionary first.
-- `bun run dev:firefox` — dev build targeting Firefox.
-- `bun run build` — production build into `.output/chrome-mv3` (after dictionary sync).
-- `bun run build:firefox` — production build into `.output/firefox-mv2`.
-- `bun run zip` / `bun run zip:firefox` — create extension zips for release.
-- `bun run publish` — submit Firefox zips to addons.mozilla.org (needs `FIREFOX_*` env vars; runs only on GitHub releases via `publish.yml`).
-- `bun run compile` — `tsc --noEmit` typecheck.
-- `bun run lint` — `eslint .`.
-- `bun test` — run all unit tests with bun test (happy-dom).
-- `bun test entrypoints/...` — positional args work: `bun test tests/content.test.ts` runs a single file; `bun test -r <name regex>` runs matching tests.
-
-Website commands (run inside `website/`):
-
-- `hugo server` — local dev server (requires Hugo installed).
-- `hugo` — build the static site into `public/`.
-
-The dictionary itself: `dictionary/words.json` entries are `{ "word": string, "severity": "low" | "mid" | "high" }`. Editing terms here is the only change needed; `scripts/sync-dictionary.ts` validates schema and duplicates, then copies to `extension/public/words.json` and `website/data/dictionary.json`. Never edit those two copies directly.
-
-## Architecture
-
-**Extension** (`extension/`):
-- `wxt.config.ts` — manifest config; `words.json` is a web-accessible resource, `storage` permission, Firefox gecko id `hate-highlighter@snailhat.com`.
-- `entrypoints/content.ts` — content script (`<all_urls>`, `document_idle`). Fetches `words.json`, highlights matches with `mark.js` via `markBySeverity`, writes per-severity counts to browser storage, then sends `UPDATE_BADGE` to the background script.
-- `entrypoints/popup/main.ts` + `index.html` — popup reads severity counts from storage via `utils/severity.ts` (`getSeverityCounts`) and renders low/mid/high counts.
-- `entrypoints/background.ts` — updates the browser action badge from `UPDATE_BADGE` messages.
-- `utils/dictionary.ts` — `markBySeverity` marks severities in order `['high', 'mid', 'low']` so a longer high-severity phrase wins over a contained lower-severity term; already-marked text is excluded to prevent double-counting. `SEVERITY_CLASS` maps severity to CSS classes in `entrypoints/style.css`.
-- `utils/severity.ts` — `Severity` type, count aggregation, storage read/write.
-- `tests/` — `content.test.ts` (marking logic + `words.json` validation), `badge.test.ts`, `popup.test.ts`; `setup-dom.ts` provides happy-dom globals for mark.js.
-
-**Website** (`website/`):
-- Hugo + PaperMod theme (submodule). `hugo.yaml` has profile mode enabled with Firefox/Chrome buttons and social icons.
-- `content/dictionary.md` and `content/search.md` — dictionary and search pages.
-- `layouts/dictionary/single.html` — renders `{{ .Site.Data.dictionary }}` as a table (Word, Severity).
-- `data/dictionary.json` — synced copy of `dictionary/words.json`; do not edit directly.
+- `bun run sync:dictionary` — validate and sync the dictionary to both projects.
 
 ## CI
 
-`.github/workflows/test-release.yml`: on push to `main`, runs `bun install --frozen-lockfile`, `bun run lint`, `bun run compile`, `bun test`, then release-please. `publish.yml`: on GitHub release publication, builds Chrome + Firefox zips and submits to Firefox Add-ons.
+`.github/workflows/release-extension.yml`: on push to `main`, runs `bun install --frozen-lockfile`, `bun run lint`, `bun run compile`, `bun test`, then release-please. `.github/workflows/publish-website.yml`: on push to `main`, builds the React site with `bun run build` and deploys `dist/` to GitHub Pages.
+
+## Commit messages
+
+When writing commit messages, follow the [semantic versioning / conventional commits](https://conventionalcommits.org/) format:
+
+```
+<type>(<scope>): <subject>
+```
+
+Valid `type` values:
+- `feat` — new feature
+- `fix` — bug fix
+- `docs` — documentation changes
+- `style` — formatting, missing semi-colons, etc. (no side effect)
+- `refactor` — refactoring production code
+- `test` — adding missing tests or correcting existing tests
+- `chore` — maintenance tasks, build tool changes, package manager config
+
+The `scope` is optional but should describe the area of the codebase affected (e.g. `extension`, `website`, `dictionary`, `tests`).
+
+Commit messages **must** end with the following attribution line (as specified in the system reminder):
+
+```
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+```
