@@ -1,6 +1,7 @@
 import Mark from 'mark.js';
 import { markBySeverity, type DictionaryEntry } from '@/utils/dictionary';
 import { setSeverityCounts } from '@/utils/severity';
+import { buildTermLookup, createTooltip, attachTermHoverListeners } from '@/utils/tooltip';
 import './style.css';
 
 export default defineContentScript({
@@ -14,6 +15,13 @@ export default defineContentScript({
 
       const counts = await markBySeverity(new Mark(document.body), entries);
       await setSeverityCounts(counts);
+
+      // Build a lookup of term -> dictionary entry for hover tooltips.
+      const lookup = buildTermLookup(entries);
+      const tooltip = createTooltip();
+
+      // Attach hover listeners to all marked terms.
+      attachTermHoverListeners(lookup, tooltip);
 
       // Notify background to update the badge for this tab
       try {

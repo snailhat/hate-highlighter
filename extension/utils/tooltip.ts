@@ -1,0 +1,144 @@
+export type { DictionaryEntry } from './dictionary';
+
+/** CSS class for the severity shown on the tooltip's severity chip. */
+const SEVERITY_CLASS: Record<'low' | 'mid' | 'high', string> = {
+  low: 'hh-severity-low',
+  mid: 'hh-severity-mid',
+  high: 'hh-severity-high',
+};
+
+/** Milliseconds after which the tooltip dismisses itself if un hovered. */
+const TOOLTIP_DISMISS_MS = 3000;
+
+/** Auto-dismiss timer ID for the tooltip (cleared on hide). */
+let tooltipDismissTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** Build a lookup from every term string to its dictionary entry. */
+export function buildTermLookup(entries: readonly DictionaryEntry[]): Map<string, DictionaryEntry> {
+  const lookup = new Map<string, DictionaryEntry>();
+  for (const entry of entries) {
+    for (const term of entry.terms) {
+      lookup.set(term, entry);
+    }
+  }
+  return lookup;
+}
+
+/** HTML-escape a string for safe insertion into innerHTML. */
+export function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Create (or reuse) the tooltip element injected into the page. */
+export function createTooltip(): HTMLElement {
+  let tooltip = document.getElementById('hh-tooltip');
+  if (tooltip) return tooltip;
+
+  tooltip = document.createElement('div');
+  tooltip.id = 'hh-tooltip';
+  tooltip.className = 'hh-tooltip';
+  tooltip.style.position = 'absolute';
+  tooltip.style.display = 'none';
+  tooltip.style.zIndex = '2147483647'; // above virtually any page content
+  tooltip.style.pointerEvents = 'none'; // tooltip itself never blocks clicks
+  document.body.appendChild(tooltip);
+  return tooltip;
+}
+
+/** Show the tooltip with content for the given entry, anchored near (clientX, clientY). */
+export function showTooltip(
+  tooltip: HTMLElement,
+  entry: DictionaryEntry,
+  clientX: number,
+  clientY: number,
+) {
+  const severityKey = entry.severity;
+  const severityMarkClass = SEVERITY_CLASS[severityKey];
+  const sourceUrl = entry.source_url ? escapeHtml(entry.source_url) : '';
+  const sourceLink = sourceUrl
+    ? `<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" class="hh-tooltip-source">source</a>`
+    : '';
+  const description = escapeHtml(entry.description || 'No description available.');
+
+  tooltip.innerHTML = `
+    <div class="hh-tooltip-inner">
+      <div class="hh-tooltip-header">
+        <span class="hh-tooltip-severity ${severityMarkClass}">${severityKey}</span>
+        ${sourceLink}
+      </div>
+      <div class="hh-tooltip-description">${description}</div>
+    </div>
+  `;
+
+  // Show first so the tooltip can be measured.
+  tooltip.style.display = 'block';
+  const { width: tw, height: th } = tooltip.getBoundingClientRect();
+  const viewportW = document.documentElement.clientWidth;
+  const viewportH = document.documentElement.clientHeight;
+  const offsetX = 16;
+  const offsetY = 16;
+
+  // Position near the cursor, staying inside the viewport.
+  let top = clientY + offsetY;
+  if (top + th > viewportH) top = clientY - th - offsetY;
+  let left = clientX + offsetX;
+  if (left + tw > viewportW) left = clientX - tw - offsetX;
+
+  tooltip.style.top = `${top}px`;
+  tooltip.style.left = `${left}px`;
+
+  // Auto-dismiss after a short delay so it doesn't linger forever.
+  if (tooltipDismissTimer) clearTimeout(tooltipDismissTimer);
+  tooltipDismissTimer = setTimeout(() => {
+    tooltip.style.display = 'none';
+  }, TOOLTIP_DISMISS_MS);
+}
+
+/** Hide the tooltip and cancel any auto-dismiss timer. */
+export function hideTooltip(tooltip: HTMLElement) {
+  if (tooltipDismissTimer) clearTimeout(tooltipDismissTimer);
+  tooltip.style.display = 'none';
+}
+
+/** Attach hover listeners to all marked terms so that hovering shows a tooltip. */
+export function attachTermHoverListeners(
+  lookup: Map<string, DictionaryEntry>,
+  tooltip: HTMLElement,
+) {
+  const marks = document.querySelectorAll<HTMLElement>(
+    'mark.hh-severity-low, mark.hh-severity-mid, mark.hh-severity-high',
+  );
+
+  const handler = (event: MouseEvent) => {
+    const target = event.currentTarget as HTMLElement | null;
+    if (!target) return;
+
+    // Get the displayed text of the mark, trimming whitespace/newlines.
+    const term = target.textContent?.trim();
+    if (!term) return;
+
+    const entry = lookup.get(term);
+    if (!entry) return;
+
+    showTooltip(tooltip, entry, event.clientX, event.clientY);
+  };
+
+  const onMouseLeave = () => hideTooltip(tooltip);
+
+  for (const mark of marks) {
+    mark.addEventListener('mouseenter', handler);
+    mark.addEventListener('mouseleave', onMouseLeave);
+  }
+
+  return () => {
+    for (const mark of marks) {
+      mark.removeEventListener('mouseenter', handler);
+      mark.removeEventListener('mouseleave', onMouseLeave);
+    }
+  };
+}
