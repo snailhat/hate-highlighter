@@ -70,6 +70,13 @@ export function TermDetailPage() {
         </CardContent>
       </Card>
 
+      {entry.description && (
+        <Card className="mt-4">
+          <CardTitle>Description</CardTitle>
+          <CardContent className="space-y-2 text-sm">{entry.description}</CardContent>
+        </Card>
+      )}
+
       <Card className="mt-4">
         <CardTitle>About</CardTitle>
         <CardContent className="space-y-2">
@@ -92,6 +99,24 @@ export function TermDetailPage() {
           </p>
         </CardContent>
       </Card>
+
+      {entry.source_url && (
+        <Card className="mt-4">
+          <CardTitle>Further reading</CardTitle>
+          <CardContent className="space-y-2">
+            <p>
+              <a
+                href={entry.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                {entry.source_url}
+              </a>
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       <p className="mt-6">
         <Link to="/dictionary" className="text-sm text-muted-foreground underline-offset-4 hover:underline">

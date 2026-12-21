@@ -22,9 +22,9 @@ A central dictionary of hate speech with descriptions and links to sources, cons
 
 **Extension** ✅ Highlighting works: content script fetches `words.json`, marks terms most-severe-first so longer high-severity phrases win over contained lower-severity terms, writes per-severity counts to storage, updates the tab badge, and the popup renders low/mid/high counts. ❌ No per-term information yet — hovering over a highlighted term does not surface its description or source link (the vision's "provide information about it in a popup").
 
-**Website** ✅ Dictionary page renders the full list as a table (Word, Severity) with a working client-side search filter. ✅ Per-term detail pages exist (one route per entry uuid). ❌ No description/source per term (tracked in #7); the search is keyword-filtering only, not fuzzy.
+**Website** ✅ Dictionary page renders the full list as a table (Word, Severity) with a working client-side search filter. ✅ Per-term detail pages exist (one route per entry uuid). ✅ Description and source URL shown per term on the detail page.
 
-These gaps are tracked for future work: extending the entry schema with `description`/`source_url`, adding per-term info to the extension popup, and adding per-term pages + working search to the website.
+These gaps are tracked for future work: adding per-term info to the extension popup, and adding per-term pages + working search to the website.
 
 ## Commands
 
