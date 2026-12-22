@@ -18,3 +18,75 @@ mark.hh-severity-mid {
 mark.hh-severity-high {
   background-color: #fecaca; /* red-200, tint of popup #b91c1c */
 }
+
+/*
+ * Hover tooltip shown over highlighted terms (#3).
+ * Positioned absolutely by the content script; pointer-events: none so it never
+ * blocks page interactions while it is open.
+ */
+.hh-tooltip {
+  pointer-events: none;
+}
+
+.hh-tooltip-inner {
+  position: relative;
+  max-width: 320px;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #0f172a;
+  white-space: normal;
+}
+
+/* Severity chip in the tooltip header. */
+.hh-tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.hh-tooltip-severity {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hh-tooltip-severity.hh-severity-low {
+  background-color: #1d4ed8;
+}
+
+.hh-tooltip-severity.hh-severity-mid {
+  background-color: #b45309;
+}
+
+.hh-tooltip-severity.hh-severity-high {
+  background-color: #b91c1c;
+}
+
+.hh-tooltip-source {
+  color: #1d4ed8;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.hh-tooltip-source:hover,
+.hh-tooltip-source:focus-visible {
+  color: #1e40af;
+}
+
+.hh-tooltip-description {
+  margin: 0;
+  font-size: 14px;
+}
