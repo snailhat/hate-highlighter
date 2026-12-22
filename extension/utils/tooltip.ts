@@ -1,4 +1,4 @@
-export type { DictionaryEntry } from './dictionary';
+import type { DictionaryEntry } from './dictionary';
 
 /** CSS class for the severity shown on the tooltip's severity chip. */
 const SEVERITY_CLASS: Record<'low' | 'mid' | 'high', string> = {
@@ -13,14 +13,16 @@ const TOOLTIP_DISMISS_MS = 3000;
 /** Auto-dismiss timer ID for the tooltip (cleared on hide). */
 let tooltipDismissTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** Build a lookup from every term string to its dictionary entry. */
+/** Build a lowercase lookup from every term string to its dictionary entry. */
 export function buildTermLookup(entries: readonly DictionaryEntry[]): Map<string, DictionaryEntry> {
+  console.log('[HateHighlighter/tooltip] buildTermLookup called with', entries.length, 'entries');
   const lookup = new Map<string, DictionaryEntry>();
   for (const entry of entries) {
     for (const term of entry.terms) {
-      lookup.set(term, entry);
+      lookup.set(term.toLowerCase(), entry);
     }
   }
+  console.log('[HateHighlighter/tooltip] lookup built with', lookup.size, 'entries');
   return lookup;
 }
 
@@ -64,6 +66,8 @@ export function showTooltip(
     ? `<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" class="hh-tooltip-source">source</a>`
     : '';
   const description = escapeHtml(entry.description || 'No description available.');
+
+  console.log('[HateHighlighter/tooltip] showTooltip called for entry:', entry.terms);
 
   tooltip.innerHTML = `
     <div class="hh-tooltip-inner">
@@ -113,6 +117,7 @@ export function attachTermHoverListeners(
   const marks = document.querySelectorAll<HTMLElement>(
     'mark.hh-severity-low, mark.hh-severity-mid, mark.hh-severity-high',
   );
+  console.log('[HateHighlighter/tooltip] attachTermHoverListeners found', marks.length, 'marks');
 
   const handler = (event: MouseEvent) => {
     const target = event.currentTarget as HTMLElement | null;
@@ -120,9 +125,11 @@ export function attachTermHoverListeners(
 
     // Get the displayed text of the mark, trimming whitespace/newlines.
     const term = target.textContent?.trim();
+    console.log('[HateHighlighter/tooltip] mouseenter, term =', JSON.stringify(term));
     if (!term) return;
 
-    const entry = lookup.get(term);
+    const entry = lookup.get(term.toLowerCase());
+    console.log('[HateHighlighter/tooltip] lookup.get(term) =', entry ? 'FOUND' : 'NOT FOUND');
     if (!entry) return;
 
     showTooltip(tooltip, entry, event.clientX, event.clientY);

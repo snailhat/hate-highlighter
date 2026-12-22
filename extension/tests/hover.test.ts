@@ -6,8 +6,8 @@ import {
   showTooltip,
   hideTooltip,
   attachTermHoverListeners,
-  type DictionaryEntry,
 } from '@/utils/tooltip';
+import type { DictionaryEntry } from '@/utils/dictionary';
 import { setupDom } from './setup-dom';
 
 const window = setupDom();
@@ -23,9 +23,9 @@ describe('buildTermLookup', () => {
   it('maps every term string to its dictionary entry', () => {
     const lookup = buildTermLookup(ENTRIES);
     expect(lookup.size).toBe(4);
-    expect(lookup.get('Abie')?.severity).toBe('high');
-    expect(lookup.get('Globalists')?.severity).toBe('mid');
-    expect(lookup.get('Greedy')?.severity).toBe('low');
+    expect(lookup.get('abie')?.severity).toBe('high');
+    expect(lookup.get('globalists')?.severity).toBe('mid');
+    expect(lookup.get('greedy')?.severity).toBe('low');
   });
 
   it('aliases map to the same entry', () => {
@@ -33,8 +33,8 @@ describe('buildTermLookup', () => {
       { terms: ['Hebe', 'Heeb'], severity: 'high', description: 'slur', source_url: 'https://example.org' },
     ];
     const lookup = buildTermLookup(entries);
-    expect(lookup.get('Hebe')).toBe(lookup.get('Heeb'));
-    expect(lookup.get('Hebe')?.terms).toEqual(['Hebe', 'Heeb']);
+    expect(lookup.get('hebe')).toBe(lookup.get('heeb'));
+    expect(lookup.get('hebe')?.terms).toEqual(['Hebe', 'Heeb']);
   });
 
   it('returns empty map for no entries', () => {
