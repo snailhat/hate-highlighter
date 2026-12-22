@@ -52,12 +52,11 @@ export function createTooltip(): HTMLElement {
   return tooltip;
 }
 
-/** Show the tooltip with content for the given entry, anchored near (clientX, clientY). */
+/** Show the tooltip with content for the given entry, anchored near the mark element. */
 export function showTooltip(
   tooltip: HTMLElement,
   entry: DictionaryEntry,
-  clientX: number,
-  clientY: number,
+  rect: DOMRect,
 ) {
   const severityKey = entry.severity;
   const severityMarkClass = SEVERITY_CLASS[severityKey];
@@ -87,11 +86,19 @@ export function showTooltip(
   const offsetX = 16;
   const offsetY = 16;
 
-  // Position near the cursor, staying inside the viewport.
-  let top = clientY + offsetY;
-  if (top + th > viewportH) top = clientY - th - offsetY;
-  let left = clientX + offsetX;
-  if (left + tw > viewportW) left = clientX - tw - offsetX;
+  // Position near the highlighted word, staying inside the viewport.
+  // Use the mark's rect for positioning so the tooltip appears near the word
+  // regardless of cursor position.
+  let top = rect.top - th - offsetY;
+  if (top < 0) top = rect.bottom + offsetY;
+  let left = rect.left - tw - offsetX;
+  if (left < 0) left = rect.right + offsetX;
+
+  // Keep the tooltip fully inside the viewport.
+  const maxTop = viewportH - th;
+  const maxLeft = viewportW - tw;
+  if (top > maxTop) top = maxTop;
+  if (left > maxLeft) left = maxLeft;
 
   tooltip.style.top = `${top}px`;
   tooltip.style.left = `${left}px`;
@@ -132,7 +139,10 @@ export function attachTermHoverListeners(
     console.log('[HateHighlighter/tooltip] lookup.get(term) =', entry ? 'FOUND' : 'NOT FOUND');
     if (!entry) return;
 
-    showTooltip(tooltip, entry, event.clientX, event.clientY);
+    // Use the mark's bounding rect for positioning so the tooltip appears
+    // near the highlighted word regardless of cursor position.
+    const rect = target.getBoundingClientRect();
+    showTooltip(tooltip, entry, rect);
   };
 
   const onMouseLeave = () => hideTooltip(tooltip);

@@ -12,6 +12,20 @@ import { setupDom } from './setup-dom';
 
 const window = setupDom();
 
+/** Create a minimal DOMRect-like object for showTooltip positioning. */
+function makeRect(x: number, y: number, width: number, height: number): DOMRect {
+  return {
+    x,
+    y,
+    top: y,
+    left: x,
+    right: x + width,
+    bottom: y + height,
+    width,
+    height,
+  } as DOMRect;
+}
+
 const ENTRIES: DictionaryEntry[] = [
   { terms: ['Abie'], severity: 'high', description: "Mocking form of Abraham", source_url: 'https://example.org/abie' },
   { terms: ['Kike'], severity: 'high', description: 'An ethnic slur against Jews', source_url: 'https://example.org/kike' },
@@ -67,7 +81,7 @@ describe('tooltip rendering', () => {
   });
 
   it('renders description, severity chip, and source link', () => {
-    showTooltip(tooltip, ENTRIES[0], 100, 100);
+    showTooltip(tooltip, ENTRIES[0], makeRect(0, 0, 100, 100));
 
     const inner = tooltip.querySelector('.hh-tooltip-inner');
     expect(inner).not.toBeNull();
@@ -86,20 +100,20 @@ describe('tooltip rendering', () => {
   });
 
   it('renders mid severity chip', () => {
-    showTooltip(tooltip, ENTRIES[2], 100, 100);
+    showTooltip(tooltip, ENTRIES[2], makeRect(0, 0, 100, 100));
     const chip = tooltip.querySelector('.hh-tooltip-severity.hh-severity-mid');
     expect(chip?.textContent).toBe('mid');
   });
 
   it('renders low severity chip', () => {
-    showTooltip(tooltip, ENTRIES[3], 100, 100);
+    showTooltip(tooltip, ENTRIES[3], makeRect(0, 0, 100, 100));
     const chip = tooltip.querySelector('.hh-tooltip-severity.hh-severity-low');
     expect(chip?.textContent).toBe('low');
   });
 
   it('shows placeholder description when none provided', () => {
     const entry: DictionaryEntry = { terms: ['Foo'], severity: 'high' };
-    showTooltip(tooltip, entry, 100, 100);
+    showTooltip(tooltip, entry, makeRect(0, 0, 100, 100));
     const desc = tooltip.querySelector('.hh-tooltip-description');
     expect(desc?.textContent).toBe('No description available.');
     // No source link when source_url is undefined
@@ -107,7 +121,7 @@ describe('tooltip rendering', () => {
   });
 
   it('hides the tooltip', () => {
-    showTooltip(tooltip, ENTRIES[0], 100, 100);
+    showTooltip(tooltip, ENTRIES[0], makeRect(0, 0, 100, 100));
     expect(tooltip.style.display).toBe('block');
     hideTooltip(tooltip);
     expect(tooltip.style.display).toBe('none');
