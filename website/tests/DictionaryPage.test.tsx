@@ -1,0 +1,73 @@
+import { describe, it, expect } from 'bun:test';
+import { render } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { setupDom } from './setup-dom';
+import { DictionaryPage } from '../src/pages/DictionaryPage';
+import type { DictionaryRow } from '../src/types';
+
+// Install happy-dom globals before rendering anything.
+setupDom();
+
+const rows: DictionaryRow[] = [
+  { term: 'Alpha', severity: 'low', uuid: 'u-alpha' },
+  { term: 'Bravo', severity: 'high', uuid: 'u-bravo' },
+  { term: 'charlie', severity: 'mid', uuid: 'u-charlie' },
+];
+
+const renderPage = (initialRows = rows) =>
+  render(
+    <MemoryRouter>
+      <DictionaryPage rows={initialRows} />
+    </MemoryRouter>,
+  );
+
+/** happy-dom + React 19 don't always route fireEvent.input through React's
+ * onChange listener. Set the value directly and dispatch a bubbling input event
+ * instead so the controlled component updates. */
+const typeSearch = (container: HTMLElement, value: string) => {
+  const input = container.querySelector('#search-input')! as HTMLInputElement;
+  input.value = value;
+  input.dispatchEvent(new Event('input', { bubbles: true, cancelable: true }));
+};
+
+describe('DictionaryPage', () => {
+  it('renders the page title and all rows', () => {
+    const { container } = renderPage();
+    expect(container.textContent).toContain('Dictionary');
+    expect(container.textContent).toContain('Alpha');
+    expect(container.textContent).toContain('Bravo');
+    expect(container.textContent).toContain('charlie');
+    expect(container.textContent).toContain('3 of 3 terms');
+  });
+
+  it('renders a View link per row pointing at /term/:uuid', () => {
+    const { container } = renderPage();
+    const links = container.querySelectorAll('a[href]');
+    const viewLinks = Array.from(links).filter((l) => l.textContent === 'View');
+    expect(viewLinks).toHaveLength(3);
+    expect(viewLinks[0]!.getAttribute('href')).toBe('/term/u-alpha');
+  });
+
+  it('filters rows by search term (case-insensitive)', () => {
+    const { container } = renderPage();
+    typeSearch(container, 'bravo');
+    expect(container.textContent).toContain('Bravo');
+    expect(container.textContent).not.toContain('Alpha');
+    expect(container.textContent).not.toContain('charlie');
+    expect(container.textContent).toContain('1 of 3 terms');
+  });
+
+  it('filters by uuid as well', () => {
+    const { container } = renderPage();
+    typeSearch(container, 'u-charlie');
+    expect(container.textContent).toContain('charlie');
+    expect(container.textContent).toContain('1 of 3 terms');
+  });
+
+  it('shows an empty state when nothing matches', () => {
+    const { container } = renderPage();
+    typeSearch(container, 'zzz-no-match');
+    expect(container.textContent).toContain('No terms match your search.');
+    expect(container.textContent).not.toContain('Alpha');
+  });
+});
