@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.2.0...hate-highlighter-v0.3.0) (2026-12-22)
+
+
+### Features
+
+* **content, tooltip:** add hover tooltip with term description and source link ([8dc7636](https://github.com/snailhat/hate-highlighter/commit/8dc76362bc59e4639dec051c4bfe8b9e62a2c0f8))
+* **dictionary:** add descriptions and source_urls to entries ([385f982](https://github.com/snailhat/hate-highlighter/commit/385f982e946a0872c54b523d03b99a362a0ac5ed))
+* **dictionary:** add descriptions for remaining entries ([53f0fd7](https://github.com/snailhat/hate-highlighter/commit/53f0fd7b36d80db124db21e4584b3c4cb41c04cc))
+* **extension:** show per-term info popup on hover over highlighted term ([b1c6774](https://github.com/snailhat/hate-highlighter/commit/b1c6774b7cf9c90df1c7245039ad00d1dcdd7b95))
+* **extension:** show per-term info popup on hover over highlighted term ([3b8008e](https://github.com/snailhat/hate-highlighter/commit/3b8008ee47b142fbdce7113aa84b6daf16e39fec)), refs [#3](https://github.com/snailhat/hate-highlighter/issues/3)
+* rewrite website from Hugo to React + Vite ([da249f7](https://github.com/snailhat/hate-highlighter/commit/da249f73d61fd0bb3bb402c3c09e73d91440c13d))
+* rewrite website from Hugo to React + Vite ([a12d36d](https://github.com/snailhat/hate-highlighter/commit/a12d36d814b53da93c3b02501a2994ccb8a605fe))
+
+
+### Bug Fixes
+
+* **content, tooltip:** position tooltip near highlighted word ([f021420](https://github.com/snailhat/hate-highlighter/commit/f0214204e9c8fd294dcfdc082e93c1a94d9bdb40))
+
 ## [0.2.0](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.1.0...hate-highlighter-v0.2.0) (2026-12-16)
 
 
