@@ -44,7 +44,7 @@ export function createTooltip(): HTMLElement {
   tooltip = document.createElement('div');
   tooltip.id = 'hh-tooltip';
   tooltip.className = 'hh-tooltip';
-  tooltip.style.position = 'absolute';
+  tooltip.style.position = 'fixed'; // viewport-relative so getBoundingClientRect() coords map directly
   tooltip.style.display = 'none';
   tooltip.style.zIndex = '2147483647'; // above virtually any page content
   tooltip.style.pointerEvents = 'none'; // tooltip itself never blocks clicks
