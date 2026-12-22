@@ -12,6 +12,8 @@ export interface DictionaryEntry {
   description?: string;
   /** URL linking to a reference or source for this term. */
   source_url?: string;
+  /** Categorization tags for the term (e.g., "antisemitic", "white-supremacist", "holocaust-denial"). */
+  tags?: string[];
 }
 
 /** Look up a single entry by uuid, used by the per-term detail page. */
@@ -27,6 +29,7 @@ export interface DictionaryRow {
   term: string;
   severity: Severity;
   uuid: string;
+  tags: string[];
 }
 
 export function flattenDictionary(
@@ -35,7 +38,12 @@ export function flattenDictionary(
   const rows: DictionaryRow[] = [];
   for (const entry of entries) {
     for (const term of entry.terms) {
-      rows.push({ term, severity: entry.severity, uuid: entry.uuid ?? '' });
+      rows.push({
+        term,
+        severity: entry.severity,
+        uuid: entry.uuid ?? '',
+        tags: entry.tags ?? [],
+      });
     }
   }
   return rows;

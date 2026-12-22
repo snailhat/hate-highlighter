@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { loadDictionary } from '../data';
 import { findEntryByUuid } from '../types';
 import { SeverityBadge } from '../components/SeverityBadge';
+import { Badge } from '../components/ui/badge';
 import { Card, CardContent, CardTitle } from '../components/ui/card';
 
 export function TermDetailPage() {
@@ -58,6 +59,21 @@ export function TermDetailPage() {
         </div>
         <p className="text-sm text-muted-foreground">UUID: {entry.uuid}</p>
       </header>
+
+      {entry.tags && entry.tags.length > 0 && (
+        <Card className="mt-4">
+          <CardTitle>Tags</CardTitle>
+          <CardContent className="space-y-2">
+            <div className="flex flex-wrap gap-2">
+              {entry.tags.map((tag) => (
+                <Badge key={tag} variant="outline" className="text-xs border-input">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardTitle>Tracked terms</CardTitle>

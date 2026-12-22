@@ -6,6 +6,7 @@ const buildEntry = (overrides: Partial<DictionaryEntry> = {}): DictionaryEntry =
   terms: ['term-a', 'term-b'],
   severity: 'low',
   uuid: '11111111-1111-1111-1111-111111111111',
+  tags: [],
   ...overrides,
 });
 
@@ -15,9 +16,9 @@ describe('flattenDictionary', () => {
     const rows = flattenDictionary([entry]);
 
     expect(rows).toEqual([
-      { term: 'alpha', severity: 'high', uuid: entry.uuid },
-      { term: 'beta', severity: 'high', uuid: entry.uuid },
-      { term: 'gamma', severity: 'high', uuid: entry.uuid },
+      { term: 'alpha', severity: 'high', uuid: entry.uuid, tags: [] },
+      { term: 'beta', severity: 'high', uuid: entry.uuid, tags: [] },
+      { term: 'gamma', severity: 'high', uuid: entry.uuid, tags: [] },
     ]);
   });
 

@@ -13,6 +13,8 @@ export interface DictionaryEntry {
   description?: string;
   /** URL linking to a reference or source for this term. */
   source_url?: string;
+  /** Categorization tags for the term (e.g., "antisemitic", "white-supremacist", "holocaust-denial"). */
+  tags?: string[];
 }
 
 /**

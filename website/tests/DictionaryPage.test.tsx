@@ -9,9 +9,9 @@ import type { DictionaryRow } from '../src/types';
 setupDom();
 
 const rows: DictionaryRow[] = [
-  { term: 'Alpha', severity: 'low', uuid: 'u-alpha' },
-  { term: 'Bravo', severity: 'high', uuid: 'u-bravo' },
-  { term: 'charlie', severity: 'mid', uuid: 'u-charlie' },
+  { term: 'Alpha', severity: 'low', uuid: 'u-alpha', tags: [] },
+  { term: 'Bravo', severity: 'high', uuid: 'u-bravo', tags: [] },
+  { term: 'charlie', severity: 'mid', uuid: 'u-charlie', tags: [] },
 ];
 
 const renderPage = (initialRows = rows) =>
@@ -26,7 +26,10 @@ const renderPage = (initialRows = rows) =>
  * instead so the controlled component updates. */
 const typeSearch = (container: HTMLElement, value: string) => {
   const input = container.querySelector('#search-input')! as HTMLInputElement;
-  input.value = value;
+  // Setting .value directly bypasses React's value tracker, so use the native
+  // setter to make React's controlled input pick up the change.
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set;
+  setValue.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true, cancelable: true }));
 };
 

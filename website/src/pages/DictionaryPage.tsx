@@ -11,6 +11,7 @@ import {
 } from '../components/ui/table';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
+import { Badge } from '../components/ui/badge';
 import { SeverityBadge } from '../components/SeverityBadge';
 import type { DictionaryRow } from '../types';
 
@@ -60,6 +61,7 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
               <TableRow>
                 <TableHead className="w-1/2">Term</TableHead>
                 <TableHead className="w-1/6">Severity</TableHead>
+                <TableHead className="w-1/6">Tags</TableHead>
                 <TableHead className="w-1/3">Details</TableHead>
               </TableRow>
             </TableHeader>
@@ -69,6 +71,13 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
                   <TableCell className="font-medium">{row.term}</TableCell>
                   <TableCell>
                     <SeverityBadge severity={row.severity} />
+                  </TableCell>
+                  <TableCell>
+                    {row.tags.map((tag) => (
+                      <Badge key={tag} variant="outline" className="text-xs border-input mr-1 mb-1">
+                        {tag}
+                      </Badge>
+                    ))}
                   </TableCell>
                   <TableCell>
                     <Link to={`/term/${row.uuid}`}>View</Link>

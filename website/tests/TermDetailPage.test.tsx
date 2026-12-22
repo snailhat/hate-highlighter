@@ -14,6 +14,7 @@ const entry: DictionaryEntry = {
   uuid: 'f37e2cc9-aa65-4b82-97ba-810077ff5f3e',
   description: 'Ethnic slur derived from "Hebrews"',
   source_url: 'https://www.dogwhistles.org/dogwhistle-library',
+  tags: ['antisemitic', 'jewish-slur'],
 };
 
 const hangingFetch = (() => new Promise<Response>(() => {})) as unknown as typeof fetch;
