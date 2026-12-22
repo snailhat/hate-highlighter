@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.3.0...hate-highlighter-v0.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **content:** position tooltip near highlighted word ([066253c](https://github.com/snailhat/hate-highlighter/commit/066253c3f896e88c7f1bee1e737786818cee2091))
+
 ## [0.3.0](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.2.0...hate-highlighter-v0.3.0) (2026-12-22)
 
 
