@@ -1,5 +1,5 @@
 import type Mark from 'mark.js';
-import type { Severity, SeverityCounts } from './severity';
+import type { Severity, SeverityCounts, SeverityToggles } from './severity';
 
 /** All severity levels, least to most severe. */
 export const SEVERITIES: readonly Severity[] = ['low', 'mid', 'high'];
@@ -39,6 +39,19 @@ export function groupWordsBySeverity(
     grouped[entry.severity].push(...entry.terms);
   }
   return grouped;
+}
+
+/**
+ * Filter dictionary entries down to those whose severity is enabled,
+ * respecting the master toggle. When the master toggle is off, no
+ * entries are returned.
+ */
+export function filterEntriesByToggles(
+  entries: readonly DictionaryEntry[],
+  toggles: SeverityToggles,
+): DictionaryEntry[] {
+  if (!toggles.master) return [];
+  return entries.filter((entry) => toggles.enabled[entry.severity]);
 }
 
 /**

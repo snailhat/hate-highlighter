@@ -1,6 +1,10 @@
 import Mark from 'mark.js';
-import { markBySeverity, type DictionaryEntry } from '@/utils/dictionary';
-import { setSeverityCounts } from '@/utils/severity';
+import {
+  markBySeverity,
+  filterEntriesByToggles,
+  type DictionaryEntry,
+} from '@/utils/dictionary';
+import { getSeverityToggles, setSeverityCounts } from '@/utils/severity';
 import { buildTermLookup, createTooltip, attachTermHoverListeners } from '@/utils/tooltip';
 import './style.css';
 
@@ -16,7 +20,13 @@ export default defineContentScript({
       const entries = (await response.json()) as DictionaryEntry[];
       console.log('[HateHighlighter] loaded', entries.length, 'entries');
 
-      const counts = await markBySeverity(new Mark(document.body), entries);
+      const toggles = await getSeverityToggles();
+      const enabledEntries = filterEntriesByToggles(entries, toggles);
+
+      const counts = await markBySeverity(
+        new Mark(document.body),
+        enabledEntries
+      );
       await setSeverityCounts(counts);
       console.log('[HateHighlighter] marked counts:', counts);
 

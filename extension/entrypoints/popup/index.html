@@ -9,18 +9,38 @@
   <body>
     <main class="popup">
       <h1>Hate Highlighter</h1>
+
+      <!-- Master toggle -->
+      <label class="toggle toggle--master">
+        <input type="checkbox" id="toggle-master" />
+        <span class="toggle__slider"></span>
+        <span class="toggle__label">Enable highlighting</span>
+      </label>
+
       <ul class="severities">
         <li class="severity severity--low">
           <span class="severity__label">Low</span>
           <span class="severity__count">0</span>
+          <label class="toggle toggle--severity">
+            <input type="checkbox" id="toggle-low" />
+            <span class="toggle__slider"></span>
+          </label>
         </li>
         <li class="severity severity--mid">
           <span class="severity__label">Mid</span>
           <span class="severity__count">0</span>
+          <label class="toggle toggle--severity">
+            <input type="checkbox" id="toggle-mid" />
+            <span class="toggle__slider"></span>
+          </label>
         </li>
         <li class="severity severity--high">
           <span class="severity__label">High</span>
           <span class="severity__count">0</span>
+          <label class="toggle toggle--severity">
+            <input type="checkbox" id="toggle-high" />
+            <span class="toggle__slider"></span>
+          </label>
         </li>
       </ul>
     </main>

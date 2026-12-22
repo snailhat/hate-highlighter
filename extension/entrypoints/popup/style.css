@@ -60,3 +60,57 @@ body {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* Toggle switch (master + per-severity). */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.toggle__slider {
+  width: 34px;
+  height: 20px;
+  background: #cbd5e1;
+  border-radius: 20px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.toggle input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+.toggle__slider::after {
+  content: '';
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  top: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .toggle__slider {
+  background: var(--severity-fg, #1d4ed8);
+}
+
+.toggle input:checked + .toggle__slider::after {
+  transform: translateX(14px);
+}
+
+.toggle--master {
+  margin-bottom: 12px;
+}
+
+.severity__count + .toggle {
+  margin-left: auto;
+}
