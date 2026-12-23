@@ -41,7 +41,7 @@ To create a toolkit that helps people identify and understand hateful speech acr
 
 ### Dictionary
 
-- `dictionary/words.json` — curated list of 93 hate speech terms, phrases, and dog whistles. Each entry is `{ "word": string, "severity": "low" | "mid" | "high" }`: **high** = explicit slurs, extremist slogans/symbols, Holocaust mockery; **mid** = dog whistles and coded conspiracy references; **low** = ordinary words whose hatefulness depends on context. This is the single source of truth consumed by the browser extension content script.
+- `dictionary/words.json` — curated list of 93 hate speech terms, phrases, and dog whistles. Each entry is `{ "word": string, "severity": "low" | "mid" | "high" }`: **high** = unambiguous hate speech; **mid** = probably hateful but in some contexts might be innocent; **low** = probably innocent but in some contexts might be hateful. This is the single source of truth consumed by the browser extension content script.
 - Terms include: racial slurs, neo-Nazi slogans (e.g., "1488", "88"), conspiracy tropes ("ZOG", "Space Lasers"), and coded language ("Globalists", "Cultural marxism").
 
 ---

@@ -45,10 +45,10 @@ export function TermDetailPage() {
 
   const severityText =
     entry.severity === 'high'
-      ? 'Explicit slur, extremist slogan/symbol, or Holocaust mockery.'
+      ? 'Unambiguous hate speech.'
       : entry.severity === 'mid'
-        ? 'Dog whistle or coded conspiracy reference.'
-        : 'Ordinary word whose hatefulness depends on context.';
+        ? 'Probably hateful but in some contexts might be innocent.'
+        : 'Probably innocent but in some contexts might be hateful.';
 
   return (
     <div className="page">
