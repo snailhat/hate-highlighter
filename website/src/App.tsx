@@ -8,6 +8,7 @@ import { flattenDictionary } from './types';
 import { useEffect, useState } from 'react';
 import type { DictionaryEntry } from './types';
 import { ThemeProvider } from './components/theme-provider';
+import { Box, Typography } from '@mui/material';
 
 function AppContent() {
   const [entries, setEntries] = useState<readonly DictionaryEntry[] | null>(null);
@@ -25,10 +26,10 @@ function AppContent() {
 
   if (error) {
     return (
-      <div className="page">
-        <h1>Unable to load dictionary</h1>
-        <p>{error}</p>
-      </div>
+      <Box component="main" sx={{ minHeight: '100vh', p: 4 }}>
+        <Typography variant="h6">Unable to load dictionary</Typography>
+        <Typography variant="body1">{error}</Typography>
+      </Box>
     );
   }
 

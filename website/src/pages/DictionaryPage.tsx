@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  TextField,
+  Typography,
+  Box,
   Table,
-  TableBody,
-  TableCaption,
-  TableCell,
+  TableContainer,
   TableHead,
-  TableHeader,
+  TableBody,
   TableRow,
-} from '../components/ui/table';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Badge } from '../components/ui/badge';
+  TableCell,
+  Chip,
+} from '@mui/material';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { TagFilter } from '../components/TagFilter';
 import type { DictionaryRow } from '../types';
@@ -51,29 +51,26 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
   });
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <div className="flex flex-col gap-2">
-          <h1>Dictionary</h1>
-          <p className="subtitle">
-            All {rows.length} tracked terms. Use the search box or tag filters below.
-          </p>
-        </div>
-      </header>
+    <Box>
+      <Typography variant="h4" gutterBottom>
+        Dictionary
+      </Typography>
+      <Typography variant="body1" color="text.secondary" gutterBottom>
+        All {rows.length} tracked terms. Use the search box or tag filters below.
+      </Typography>
 
-      <div className="toolbar">
-        <Label htmlFor="search-input">Search</Label>
-        <Input
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+        <TextField
           id="search-input"
           placeholder="Search terms…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="flex-1 min-w-0"
+          sx={{ flex: 1, minWidth: 0 }}
         />
-        <p className="result-count">
+        <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'nowrap' }}>
           {filtered.length} of {rows.length} terms
-        </p>
-      </div>
+        </Typography>
+      </Box>
 
       {allTags.length > 0 && (
         <TagFilter
@@ -85,48 +82,43 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
       )}
 
       {filtered.length > 0 ? (
-        <div className="table-wrapper">
+        <TableContainer>
           <Table>
-            <TableCaption>Dictionary terms</TableCaption>
-            <TableHeader>
+            <TableHead>
               <TableRow>
-                <TableHead className="w-1/2">Term</TableHead>
-                <TableHead className="w-1/6">Severity</TableHead>
-                <TableHead className="w-1/6">Tags</TableHead>
+                <TableCell>Term</TableCell>
+                <TableCell>Severity</TableCell>
+                <TableCell>Tags</TableCell>
               </TableRow>
-            </TableHeader>
+            </TableHead>
             <TableBody>
               {filtered.map((row) => (
                 <TableRow
                   key={`${row.uuid}-${row.term}`}
                   onClick={() => navigate(`/term/${row.uuid}`)}
-                  className="cursor-pointer"
+                  sx={{ cursor: 'pointer' }}
                 >
-                  <TableCell className="font-medium">{row.term}</TableCell>
+                  <TableCell>{row.term}</TableCell>
                   <TableCell>
                     <SeverityBadge severity={row.severity} />
                   </TableCell>
                   <TableCell>
-                    {row.tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        variant="outline"
-                        className="text-xs border-input mr-1 mb-1"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                      {row.tags.map((tag) => (
+                        <Chip key={tag} label={tag} size="small" variant="outlined" />
+                      ))}
+                    </Box>
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableContainer>
       ) : (
-        <div className="empty-state">
-          <p>No terms match your search.</p>
-        </div>
+        <Typography variant="body1" color="text.secondary" sx={{ py: 4 }}>
+          No terms match your search.
+        </Typography>
       )}
-    </div>
+    </Box>
   );
 }
