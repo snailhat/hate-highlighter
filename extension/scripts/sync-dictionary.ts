@@ -27,11 +27,11 @@ for (const [index, entry] of parsed.entries()) {
   if (typeof entry !== 'object' || entry === null) {
     fail(`entry ${index} is not an object`);
   }
-  const { terms, severity, description, source_url, tags } = entry as {
+  const { terms, severity, description, sources, tags } = entry as {
     terms?: unknown;
     severity?: unknown;
     description?: unknown;
-    source_url?: unknown;
+    sources?: unknown;
     tags?: unknown;
   };
   if (!Array.isArray(terms) || terms.length === 0) {
@@ -50,8 +50,15 @@ for (const [index, entry] of parsed.entries()) {
   if (description !== undefined && (typeof description !== 'string' || description.trim() === '')) {
     fail(`entry ${index} ("${terms[0]}") has an invalid "description": expected a non-empty string`);
   }
-  if (source_url !== undefined && (typeof source_url !== 'string' || source_url.trim() === '')) {
-    fail(`entry ${index} ("${terms[0]}") has an invalid "source_url": expected a non-empty string`);
+  if (sources !== undefined) {
+    if (!Array.isArray(sources) || sources.length === 0) {
+      fail(`entry ${index} ("${terms[0]}") has an invalid "sources": expected a non-empty array of strings`);
+    }
+    for (const source of sources) {
+      if (typeof source !== 'string' || source.trim() === '') {
+        fail(`entry ${index} ("${terms[0]}") has an invalid "sources" entry: expected a non-empty string`);
+      }
+    }
   }
   if (tags !== undefined && (typeof tags !== 'object' || !Array.isArray(tags))) {
     fail(`entry ${index} ("${terms[0]}") has an invalid "tags": expected an array of strings`);

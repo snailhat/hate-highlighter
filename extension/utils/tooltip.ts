@@ -60,12 +60,20 @@ export function showTooltip(
 ) {
   const severityKey = entry.severity;
   const severityMarkClass = SEVERITY_CLASS[severityKey];
-  const sourceUrl = entry.source_url ? escapeHtml(entry.source_url) : '';
-  const sourceLink = sourceUrl
-    ? `<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" class="hh-tooltip-source">source</a>`
-    : '';
+  const sourceLinks = (entry.sources || [])
+    .map((source) => {
+      const escaped = escapeHtml(source);
+      return escaped
+        ? `<a href="${escaped}" target="_blank" rel="noopener noreferrer" class="hh-tooltip-source">source</a>`
+        : '';
+    })
+    .filter(Boolean)
+    .join(' ');
   const description = escapeHtml(entry.description || 'No description available.');
-  const tags = entry.tags?.length > 0 ? entry.tags.map((tag) => `<span class="hh-tooltip-tag">${escapeHtml(tag)}</span>`).join(' ') : '';
+  const entryTags = entry.tags ?? [];
+  const tags = entryTags.length > 0
+    ? entryTags.map((tag) => `<span class="hh-tooltip-tag">${escapeHtml(tag)}</span>`).join(' ')
+    : '';
 
   console.log('[HateHighlighter/tooltip] showTooltip called for entry:', entry.terms);
 
@@ -73,7 +81,7 @@ export function showTooltip(
     <div class="hh-tooltip-inner">
       <div class="hh-tooltip-header">
         <span class="hh-tooltip-severity ${severityMarkClass}">${severityKey}</span>
-        ${sourceLink}
+        ${sourceLinks}
       </div>
       ${tags ? `<div class="hh-tooltip-tags">${tags}</div>` : ''}
       <div class="hh-tooltip-description">${description}</div>

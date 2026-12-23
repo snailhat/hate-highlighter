@@ -13,7 +13,7 @@ const entry: DictionaryEntry = {
   severity: 'high',
   uuid: 'f37e2cc9-aa65-4b82-97ba-810077ff5f3e',
   description: 'Ethnic slur derived from "Hebrews"',
-  source_url: 'https://www.dogwhistles.org/dogwhistle-library',
+  sources: ['https://www.dogwhistles.org/dogwhistle-library'],
   tags: ['antisemitic', 'jewish-slur'],
 };
 
@@ -50,7 +50,7 @@ describe('TermDetailPage', () => {
     expect(container.textContent).toContain('High');
     expect(container.textContent).toContain(`UUID: ${entry.uuid}`);
     expect(container.textContent).toContain(entry.description);
-    expect(container.textContent).toContain(entry.source_url);
+    expect(container.textContent).toContain(entry.sources![0]);
   });
 
   it('shows a not-found error when the uuid matches nothing', async () => {

@@ -6,8 +6,13 @@
     "severity": "high",
     "uuid": "9b9b4057-beaf-4e08-acca-acad64fd7e47",
     "description": "Mocking form of the Jewish name Abraham",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -16,8 +21,13 @@
     "severity": "high",
     "uuid": "e96f29d5-6f72-406a-83e2-5412f2371e2c",
     "description": "Deliberate mispronunciation of \"Ashkenazi\" used to tie Ashkenazi Jews to Nazis",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "white-supremacist"]
+    "tags": [
+      "antisemitic",
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -26,8 +36,12 @@
     "severity": "high",
     "uuid": "02609960-5342-4146-953e-7af4e6b0cd45",
     "description": "Refers to the deicide conspiracy theory blaming Jews for Jesus's death",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -37,8 +51,13 @@
     "severity": "high",
     "uuid": "f37e2cc9-aa65-4b82-97ba-810077ff5f3e",
     "description": "Ethnic slur derived from \"Hebrews\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -47,8 +66,13 @@
     "severity": "high",
     "uuid": "4d107707-fb36-4b5b-a46c-47c996d0f147",
     "description": "Mocking form of the Jewish name Chayim",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -58,8 +82,13 @@
     "severity": "high",
     "uuid": "f677bcc3-8a89-45f9-94ae-32720aa8da09",
     "description": "Mocking form of the Jewish name Isaac",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -68,8 +97,13 @@
     "severity": "high",
     "uuid": "df05f9cb-0fcf-4b6d-bb9f-a644d9ba7515",
     "description": "Slur aimed specifically at Jewish men",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -78,8 +112,13 @@
     "severity": "high",
     "uuid": "e97d3a60-dbc5-4756-915d-f5a4ccfe7801",
     "description": "Slur; the page gives a popular but disputed Ellis Island origin story",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -88,8 +127,13 @@
     "severity": "high",
     "uuid": "8aea4d87-b260-4942-9385-7f70b2a6cf75",
     "description": "Slur accusing Jews of being untrustworthy",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -98,8 +142,13 @@
     "severity": "high",
     "uuid": "5d47894b-a0a5-48dd-8445-d8da81a43e93",
     "description": "Antagonistic Jewish moneylender from Shakespeare's The Merchant of Venice",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -109,8 +158,13 @@
     "severity": "high",
     "uuid": "97126a87-358a-4408-ad4e-0d264680ce90",
     "description": "Pejorative, often used to evade content filters",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -119,8 +173,13 @@
     "severity": "high",
     "uuid": "facffb4d-de48-43dc-804f-510c463a6a1a",
     "description": "Pejorative, not formally a slur, often used to evade content filters",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -129,8 +188,13 @@
     "severity": "high",
     "uuid": "77d96212-e47d-477d-8137-9a297e5616d7",
     "description": "Pejorative, often used to evade content filters",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "jewish-slur"]
+    "tags": [
+      "antisemitic",
+      "jewish-slur"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -139,8 +203,12 @@
     "severity": "low",
     "uuid": "0b36c347-54c6-40df-8c21-3f0a239de50b",
     "description": "Letter-number code for the Aryan Knights (AK)",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -149,8 +217,12 @@
     "severity": "low",
     "uuid": "64f39e39-f019-47d5-ac41-3faeb498c359",
     "description": "Shorthand for \"100% white,\" tied to pure-race beliefs",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -159,8 +231,12 @@
     "severity": "mid",
     "uuid": "6c29fbcb-850f-41aa-a01e-14027c4ea570",
     "description": "Claims Jews were exiled from 109 countries; the page says this has no historical basis",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -169,8 +245,12 @@
     "severity": "mid",
     "uuid": "4563fee1-f222-4e04-bda1-d276ec2bd1b9",
     "description": "Variant implying intent to expel Jews from the user's own country",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -179,8 +259,12 @@
     "severity": "low",
     "uuid": "fb61bc26-d6f4-410b-af9f-53e5ff9ecdcc",
     "description": "Letter-number code for the Aryan Brotherhood (AB)",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -189,8 +273,12 @@
     "severity": "low",
     "uuid": "b7fdfb0a-c7f8-4424-bbfa-c3a1b90a91a6",
     "description": "Letter-number code for the Aryan Circle (AC)",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -199,8 +287,13 @@
     "severity": "high",
     "uuid": "5f34e4b6-d672-4e07-8047-04f2e821e5c8",
     "description": "White supremacist slogan coined by David Lane about securing white people's future",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -209,8 +302,12 @@
     "severity": "high",
     "uuid": "8b440deb-fdb3-4b01-ab70-74a62866e559",
     "description": "White supremacist slogan coined by David Lane about securing white people's future",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -219,8 +316,13 @@
     "severity": "high",
     "uuid": "6a1360de-a833-4ed9-9445-c4a3d39b3ecd",
     "description": "Combines \"14 words\" with 88",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -229,8 +331,13 @@
     "severity": "high",
     "uuid": "1e901e65-3622-4b0e-b1c8-c0c8b2e6bb2e",
     "description": "Code for \"HH\" (Heil Hitler)",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -239,8 +346,12 @@
     "severity": "low",
     "uuid": "8e8666b9-6aa0-463a-aa1d-2bf63c5e86a9",
     "description": "Holocaust denial claiming only 271,000 Jews were murdered",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -249,8 +360,12 @@
     "severity": "low",
     "uuid": "aab13e69-b02b-459b-b443-9c66535802a5",
     "description": "The Holocaust death toll",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -259,8 +374,13 @@
     "severity": "high",
     "uuid": "40460c9f-8a8b-4842-a90f-446d3a876669",
     "description": "Mockery of the Holocaust death toll",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial", "antisemitic"]
+    "tags": [
+      "holocaust-denial",
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -269,8 +389,13 @@
     "severity": "high",
     "uuid": "0beafc15-7077-4a13-9e0c-86b115c90177",
     "description": "Acronym for \"Six Million Wasn't Enough\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial", "antisemitic"]
+    "tags": [
+      "holocaust-denial",
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -279,8 +404,12 @@
     "severity": "low",
     "uuid": "aa5b8a03-359e-4648-add9-4775bc5252ba",
     "description": "Code for \"HC\" (Heil Christ), associated with Christian Identity",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["christian-identity"]
+    "tags": [
+      "christian-identity"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -289,8 +418,12 @@
     "severity": "low",
     "uuid": "ad6a4f05-403a-4a35-89a3-7bfa628082e8",
     "description": "Covert greeting meaning \"A Klansman I Am\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -299,8 +432,13 @@
     "severity": "high",
     "uuid": "77b8547d-dfeb-4a26-a23f-a0ee5f08e378",
     "description": "Nazi-era slogan placed on concentration camp gates",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -309,8 +447,12 @@
     "severity": "low",
     "uuid": "c73e905f-ff7d-4529-a753-93ff534857c6",
     "description": "Holocaust denial claiming Anne Frank's diary is fake because ballpoint pens didn't exist then",
-    "source_url": "https://www.annefrank.org/en/anne-frank/go-in-depth/authenticity-diary-anne-frank/",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.annefrank.org/en/anne-frank/go-in-depth/authenticity-diary-anne-frank/"
+    ]
   },
   {
     "terms": [
@@ -319,8 +461,13 @@
     "severity": "low",
     "uuid": "aeb204b6-7f46-41bd-b3ce-a84a6a78450d",
     "description": "Coded reference to Jews as controlling banks or being stingy",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -330,8 +477,13 @@
     "severity": "high",
     "uuid": "d04ec100-1e5c-4c14-bb73-e175398aa915",
     "description": "Nazi slogan on racial purity and land",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -341,8 +493,12 @@
     "severity": "high",
     "uuid": "bab90020-7473-4504-9fc5-7adcc0ab7a34",
     "description": "Nazi and Hitler Youth phrase now used by white supremacists",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -351,8 +507,13 @@
     "severity": "mid",
     "uuid": "a7a08772-6cfa-4faa-a74c-9a3a9deed0df",
     "description": "Theory that Jews aim to overthrow Western culture",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -361,8 +522,12 @@
     "severity": "mid",
     "uuid": "c9bef6c9-10aa-4c1e-970f-b732e2f61596",
     "description": "Holocaust denial recasting gas chambers as delousing facilities",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -371,8 +536,13 @@
     "severity": "mid",
     "uuid": "5f855081-3d13-4469-a52e-82f32d7c1564",
     "description": "Claim that Jews are loyal to Israel rather than their own country",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -381,8 +551,12 @@
     "severity": "mid",
     "uuid": "3f622fe7-4f9a-4b19-97ee-33b50c223cc1",
     "description": "Refers to Wikipedia \"Early life\" sections to identify Jewish heritage",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -391,8 +565,12 @@
     "severity": "mid",
     "uuid": "fddacd0d-dd33-4c92-82d2-a6550666004a",
     "description": "Refers to Wikipedia \"Early life\" sections to identify Jewish heritage",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -401,8 +579,13 @@
     "severity": "mid",
     "uuid": "84fe2dad-b488-4094-b513-3ceb0651b1fc",
     "description": "Jewish Hungarian-American targeted by conspiracy claims, used as a stand-in for \"Jewish\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -411,8 +594,13 @@
     "severity": "mid",
     "uuid": "67363501-9bdc-4adf-a07f-428fe8cce8ae",
     "description": "Conspiracy claiming Jews control the world, government, media, and banks",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -421,8 +609,13 @@
     "severity": "low",
     "uuid": "0f90bc59-bf45-459d-994c-4b9b5493bf38",
     "description": "Conspiracy claiming Jews control the world, government, media, and banks",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -431,8 +624,12 @@
     "severity": "low",
     "uuid": "9720f8e3-1f5b-424c-8515-320ecae44211",
     "description": "Theory that Jews are greedy and money-obsessed",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -441,8 +638,13 @@
     "severity": "high",
     "uuid": "1c044968-95ac-48f0-b281-b59b0c9e5b48",
     "description": "Code for \"Heil Hitler\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -452,8 +654,12 @@
     "severity": "high",
     "uuid": "b09dc926-bd57-4684-ab59-a03d42263d22",
     "description": "Meme-style Holocaust denial questioning whether 6 million deaths were feasible",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -462,8 +668,13 @@
     "severity": "mid",
     "uuid": "4e4d4653-e650-4692-852d-40ddc58d46cb",
     "description": "Claim that Ashkenazi Jews descend from Khazars and are \"not real Jews\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -472,8 +683,13 @@
     "severity": "mid",
     "uuid": "db6a7074-79e3-4a0f-8d47-1346d50b2cf9",
     "description": "Claim that Ashkenazi Jews descend from Khazars and are \"not real Jews\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -482,8 +698,12 @@
     "severity": "high",
     "uuid": "11f0ad3f-1e87-4eff-bb61-590e31536572",
     "description": "Term for sexual harassment of Jewish women (also \"milkies\")",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -492,8 +712,13 @@
     "severity": "mid",
     "uuid": "bbd3caa9-9679-4f54-aed0-cb3e3367ab93",
     "description": "Conspiracy that kosher certification siphons money to a \"Jewish elite\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -502,8 +727,12 @@
     "severity": "low",
     "uuid": "0732b551-695c-4fee-8bca-ef46d157d140",
     "description": "Conspiracy that reptilian humanoids control government and corporations",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["conspiracy"]
+    "tags": [
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -512,8 +741,13 @@
     "severity": "high",
     "uuid": "67256dad-cd6c-4827-bd52-d4b2bdd455e8",
     "description": "Mocking phrase suggesting Jews exaggerate the Holocaust",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "holocaust-denial"]
+    "tags": [
+      "antisemitic",
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -522,8 +756,12 @@
     "severity": "mid",
     "uuid": "52f200a3-9412-4a28-be2d-fc3c7f2e24ca",
     "description": "Conspiracy about socialists using disasters to seize control",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["conspiracy"]
+    "tags": [
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -532,8 +770,13 @@
     "severity": "high",
     "uuid": "1dfaf17f-ac7a-4006-af49-0fd0d21006eb",
     "description": "Term for a Jew antisemites believe should have been killed in the Holocaust",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "holocaust-denial"]
+    "tags": [
+      "antisemitic",
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -542,8 +785,12 @@
     "severity": "mid",
     "uuid": "6a18502b-db91-4e7f-8499-d2d080931ccc",
     "description": "Meme co-opted by the alt-right on Reddit, 4chan, and 8chan; not originally Nazi",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["conspiracy"]
+    "tags": [
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -552,8 +799,13 @@
     "severity": "mid",
     "uuid": "169a056b-c45a-4385-8d30-0afa598acc34",
     "description": "Antisemitic text claiming a Jewish plan for global domination",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -562,8 +814,12 @@
     "severity": "high",
     "uuid": "00709072-6d20-481e-bf42-b42ba043b060",
     "description": "Holocaust denial doubting that gas chambers or Zyklon B were used",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -572,8 +828,13 @@
     "severity": "mid",
     "uuid": "f6593d3e-24fc-4264-a812-3be3cfcff12d",
     "description": "Real family, but the conspiracy extends to all Jews as greedy bankers",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -582,8 +843,12 @@
     "severity": "mid",
     "uuid": "1ea50060-708a-4ea4-888b-37d47c972bc7",
     "description": "Phrase coined by Marjorie Taylor Greene claiming Rothschilds or a corporate cabal started wildfires",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["conspiracy"]
+    "tags": [
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -592,8 +857,12 @@
     "severity": "low",
     "uuid": "b220e990-5372-4b79-869c-880ad4e7b9bc",
     "description": "Denial claiming Auschwitz was a resort; the page says it was an aquifer turned into a pool for SS",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -602,8 +871,12 @@
     "severity": "mid",
     "uuid": "15dd0ede-3f2d-4692-86ba-b69323c08ac8",
     "description": "\"Total Jew Death\"; TZD uses the slur \"Zhyd\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -612,8 +885,12 @@
     "severity": "mid",
     "uuid": "1c859506-2592-468c-9eb7-35fcab6b3bc2",
     "description": "Uses the slur \"Zhyd\"",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -622,8 +899,13 @@
     "severity": "mid",
     "uuid": "033f0c86-c54c-43a7-a1ab-b451408761cc",
     "description": "Slogan depicting Jews as puppet masters",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -632,8 +914,12 @@
     "severity": "high",
     "uuid": "db849283-85d7-478c-adec-b4fffb811107",
     "description": "Antisemitic cartoon with stereotyped features of a Jewish man",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -643,8 +929,12 @@
     "severity": "high",
     "uuid": "de5007f5-839b-410d-b4d3-050b1d3f5e80",
     "description": "Nazi-era framing of Jewish existence as a problem",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library/learn-long-form/the-jewish-questionproblem",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library/learn-long-form/the-jewish-questionproblem"
+    ]
   },
   {
     "terms": [
@@ -653,8 +943,13 @@
     "severity": "low",
     "uuid": "dbbdb4ad-959b-49c2-b34e-1cc6ea1dede6",
     "description": "Anti-black and antisemitic dog whistle used as a sarcastic catchphrase, often spammed in comments on social media videos about Black people or Judaism.",
-    "source_url": "https://rationalwiki.org/wiki/Alt-right_glossary",
-    "tags": ["antisemitic", "racist"]
+    "tags": [
+      "antisemitic",
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
   },
   {
     "terms": [
@@ -663,8 +958,12 @@
     "severity": "high",
     "uuid": "c0576181-d3c9-4382-83fb-addefdefdd4b",
     "description": "Denial claiming wooden doors made gas chambers non-lethal",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["holocaust-denial"]
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -673,8 +972,12 @@
     "severity": "high",
     "uuid": "dbba514e-38cf-41f6-a800-a2345d0777f8",
     "description": "White Pride/Power World Wide",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -683,8 +986,12 @@
     "severity": "high",
     "uuid": "5f2062f9-50cd-4a5f-a3b9-b02e775109fe",
     "description": "Phrase from the 2017 Charlottesville rally claiming Jews are trying to overrun the white race",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["white-supremacist"]
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -693,8 +1000,13 @@
     "severity": "mid",
     "uuid": "f2e5c51a-2551-4f28-99ce-df433ea3bcd7",
     "description": "\"Zionist Occupied Government,\" used to signal a Jewish-controlled government",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic", "conspiracy"]
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -703,38 +1015,54 @@
     "severity": "high",
     "uuid": "12c6b865-4e67-4aaf-a6d8-48fa51a588d1",
     "description": "Gas used in Nazi death camps; used by antisemites to wish death on Jews",
-    "source_url": "https://en.wikipedia.org/wiki/Zyklon_B",
-    "tags": ["antisemitic", "holocaust-denial"]
+    "tags": [
+      "antisemitic",
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zyklon_B"
+    ]
   },
   {
     "terms": [
-      "🪁"
+      "\ud83e\ude81"
     ],
     "severity": "low",
     "uuid": "3800244d-5bef-43f2-85b1-d9285c5035e3",
     "description": "Kite emoji; used in various online contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
-      "👃"
+      "\ud83d\udc43"
     ],
     "severity": "high",
     "uuid": "4ae5652b-1085-452a-90a5-44d6204ba280",
     "description": "Used as an antisemitic dog whistle based on the stereotype that Jewish people have large noses.",
-    "source_url": "https://rationalwiki.org/wiki/Alt-right_glossary",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
   },
   {
     "terms": [
-      "⚡️⚡️"
+      "\u26a1\ufe0f\u26a1\ufe0f"
     ],
     "severity": "high",
     "uuid": "df30e2a4-d729-4212-bc60-65c0cef1b4e3",
     "description": "Represents the Nazi SS insignia (SS bolts), an extremist symbol.",
-    "source_url": "https://rationalwiki.org/wiki/Alt-right_glossary",
-    "tags": ["white-supremacist", "nazi-symbol"]
+    "tags": [
+      "white-supremacist",
+      "nazi-symbol"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
   },
   {
     "terms": [
@@ -743,8 +1071,10 @@
     "severity": "low",
     "uuid": "f1e67b7d-047d-4d5d-8daf-34b698c9cb7c",
     "description": "Refers to the Jewish ethnicity of Jesus; used in religious and cultural discussions.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -753,8 +1083,10 @@
     "severity": "low",
     "uuid": "b35fa005-658a-4270-86c1-07ce835192cb",
     "description": "Refers to the Jewish ethnicity of Jesus; used in religious and cultural discussions.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -763,8 +1095,10 @@
     "severity": "low",
     "uuid": "ca4f7776-2591-41fe-871b-daf8958e254e",
     "description": "New Testament verse in which Jesus avoids Judea because Jewish leaders were seeking to kill him; cited in antisemitic contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -773,8 +1107,12 @@
     "severity": "low",
     "uuid": "1d0da624-6960-447a-99e3-5b8645472192",
     "description": "New Testament verse in which Jesus tells Jewish opponents they belong to their father, the devil; frequently cited by antisemites.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["religious-antisemitism"]
+    "tags": [
+      "religious-antisemitism"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -783,8 +1121,12 @@
     "severity": "low",
     "uuid": "1308741b-592e-4acc-982f-04f5b977580a",
     "description": "New Testament verse in which Jewish opponents pick up stones to stone Jesus; cited in antisemitic contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["religious-antisemitism"]
+    "tags": [
+      "religious-antisemitism"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -793,8 +1135,10 @@
     "severity": "low",
     "uuid": "cba5b1ca-76ef-4cef-9127-521ac3219a29",
     "description": "New Testament parable of the minas containing language about enemies being slain; cited in various contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -803,8 +1147,10 @@
     "severity": "low",
     "uuid": "887284e5-6cb4-404a-a018-0ac4adcc82c6",
     "description": "New Testament verse stating \"whoever is not with me is against me\"; cited in various contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -813,8 +1159,12 @@
     "severity": "low",
     "uuid": "3bbe44e8-4c72-4fdb-a543-7fb34c3e2c93",
     "description": "New Testament passage in which Jesus criticizes the Pharisees as a \"brood of vipers\"; cited in antisemitic contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["religious-antisemitism"]
+    "tags": [
+      "religious-antisemitism"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -823,8 +1173,12 @@
     "severity": "low",
     "uuid": "ec7f229b-3af5-438c-b048-08f5a1e9e783",
     "description": "Member of a Jewish sect in the Second Temple period; sometimes used as an antisemitic slur implying hypocrisy.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -833,8 +1187,12 @@
     "severity": "low",
     "uuid": "6aba9535-76c1-407c-b081-da38e3160275",
     "description": "New Testament verses referring to a \"synagogue of Satan\"; used by Christian Identity and antisemitic movements.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["religious-antisemitism"]
+    "tags": [
+      "religious-antisemitism"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -843,8 +1201,10 @@
     "severity": "low",
     "uuid": "a4488a90-cda0-446a-8994-7fcd67c38eda",
     "description": "Biblical figure, son of Jacob and father of the Tribe of Simeon; referenced in religious texts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": []
+    "tags": [],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
   },
   {
     "terms": [
@@ -853,8 +1213,12 @@
     "severity": "mid",
     "uuid": "6a4e9243-58e4-4c4d-9270-5de91c4ccc5b",
     "description": "Subject of a 1475 blood libel in which the disappearance of a boy was falsely blamed on the Jewish community of Trent, leading to torture and executions.",
-    "source_url": "https://en.wikipedia.org/wiki/Simon_of_Trent",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Simon_of_Trent"
+    ]
   },
   {
     "terms": [
@@ -863,7 +1227,422 @@
     "severity": "low",
     "uuid": "2098512d-8764-42f9-a0e9-157cc6854b5a",
     "description": "New Testament passage referring to \"the Jews\" who \"killed the Lord Jesus\"; used in antisemitic contexts.",
-    "source_url": "https://www.dogwhistles.org/dogwhistle-library",
-    "tags": ["antisemitic"]
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://www.dogwhistles.org/dogwhistle-library"
+    ]
+  },
+  {
+    "terms": [
+      "Alt-right"
+    ],
+    "severity": "high",
+    "uuid": "e9281a10-4431-4e5a-8399-4362c5289c9b",
+    "description": "Alt-right is a right-wing political movement that emerged online in the 2010s, characterized by white supremacy, antisemitism, and the use of irony, memes, and dog whistles.",
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Alt-lite"
+    ],
+    "severity": "mid",
+    "uuid": "7ddfd452-2fd0-4de5-ae76-562159655a8c",
+    "description": "A weaker variant of the alt-right, characterized by milder forms of nationalism and anti-establishment views, often serving as a gateway to more extremist ideologies.",
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Alt-Christianity"
+    ],
+    "severity": "high",
+    "uuid": "86e118b6-0f2c-485e-b7d5-b865b5ec79e2",
+    "description": "A variant of the alt-right that blends white supremacy with Christian Identity theology, promoting antisemitic and racist ideas under the guise of religious nationalism.",
+    "tags": [
+      "christian-identity",
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Great Replacement"
+    ],
+    "severity": "high",
+    "uuid": "caefb701-51a8-4132-a92a-c566ae0f1ca5",
+    "description": "A white supremacist conspiracy theory claiming that elites are replacing white populations through immigration and demographic change, often summarized as 'the great replacement'.",
+    "tags": [
+      "white-supremacist",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Cohencidence"
+    ],
+    "severity": "mid",
+    "uuid": "3f04a067-19bd-46d2-911a-8050d27f89e4",
+    "description": "A play on the word 'coincidence' used as an antisemitic dog whistle, suggesting Jewish people are behind events 'by coincidence' or that Jewish influence is pervasive.",
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Kalergi Plan"
+    ],
+    "severity": "high",
+    "uuid": "e0bcf9b6-eaa0-4966-a4b1-054f84e61611",
+    "description": "A far-right conspiracy theory blaming Count Richard von Coudenhove-Kalergi for a planned replacement of native European populations with non-Europeans, often used as an antisemitic trope.",
+    "tags": [
+      "antisemitic",
+      "conspiracy"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Naming the Jew"
+    ],
+    "severity": "high",
+    "uuid": "bbb5b560-ed78-47aa-9b6e-96ae185472ad",
+    "description": "An explicit antisemitic trope that identifies Jewish people as the source of a problem or conspiracy, often used as a dog whistle in alt-right and white supremacist contexts.",
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Jews will not replace us"
+    ],
+    "severity": "high",
+    "uuid": "50a87eb1-4822-47e1-88ce-46475825a63a",
+    "description": "A white supremacist slogan from the 2017 Charlottesville rally, echoing and responding to the 'Great Replacement' theory, explicitly framing the issue in racial terms.",
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Holohoax"
+    ],
+    "severity": "high",
+    "uuid": "b33a3361-61cb-4eac-adbd-4bcd27186fc4",
+    "description": "A denial of the Holocaust, claiming that the genocide of Jewish people by Nazi Germany either did not happen or has been exaggerated; a central antisemitic canard.",
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Fake chimney"
+    ],
+    "severity": "high",
+    "uuid": "9aa1c9ac-3f80-41b0-9801-7cd940c7330c",
+    "description": "A Holocaust denial claim asserting that the gas chambers at Auschwitz and other camps had fake chimneys or that the chimneys were added later, disputing the historical record.",
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Holocauster"
+    ],
+    "severity": "mid",
+    "uuid": "f288f0f5-d1a3-4b0b-91b2-cb4d96fae8dd",
+    "description": "A variant spelling or term used in some contexts to refer to the Holocaust, sometimes used by deniers to lend an air of historical acceptance while still promoting denial.",
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Bix nood"
+    ],
+    "severity": "high",
+    "uuid": "d9a7d970-53c8-4a4d-9ae5-c7e78388a19d",
+    "description": "An anti-Black slur and meme originating from /pol/, used as a derogatory term for Black people, often in gaming and internet contexts.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Dindu Nuffin"
+    ],
+    "severity": "high",
+    "uuid": "d56188b1-8629-45fb-a5e9-a6bf8119e282",
+    "description": "An anti-Black slur and meme mocking Black victims of police violence, suggesting they 'didn't do nothing' wrong; widely used in racist online contexts.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Pede"
+    ],
+    "severity": "high",
+    "uuid": "e55ae811-8176-4c11-b7c6-a5c2a19b9d27",
+    "description": "A derogatory term for a person from /pol/, short for 'pedestrian' but used as a dehumanizing label; also associated with the 'Pizzagate' conspiracy ecosystem.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Coomer"
+    ],
+    "severity": "high",
+    "uuid": "01dc68e3-f886-4c42-854b-11afe0822898",
+    "description": "An internet meme used as a racist dog whistle, originally derogatory toward men perceived as excessive consumers of online pornography, frequently deployed in racist contexts.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Troon"
+    ],
+    "severity": "high",
+    "uuid": "654d4a3b-2ff1-4a70-b735-847c7cabaf2f",
+    "description": "A transphobic slur targeting transgender people, used extensively in alt-right and internet hate contexts to mock or demean trans individuals.",
+    "tags": [
+      "lgbt"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Tranime"
+    ],
+    "severity": "high",
+    "uuid": "745bf3e9-796d-4eab-aa5a-45b783cd95a2",
+    "description": "A derogatory term combining 'trans' and 'anime', used as a transphobic slur in online hate contexts; also used to mock transgender anime fans.",
+    "tags": [
+      "lgbt"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Rapefugee"
+    ],
+    "severity": "high",
+    "uuid": "fba2d59e-9f69-4d04-a28a-654f8674fcad",
+    "description": "A xenophobic slur combining 'rape' and 'refugee', used to falsely portray refugees (particularly Muslim and African) as threats, promoting anti-immigrant hatred.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Chud"
+    ],
+    "severity": "high",
+    "uuid": "7457bef3-06bc-4389-8122-abba1ca7bdd9",
+    "description": "A racist slur and term used in white supremacist and incel communities, originally short for 'Chuddar' but evolved into a general dehumanizing label.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Cuck"
+    ],
+    "severity": "mid",
+    "uuid": "307fadb9-a6bc-42e3-bde0-9a0c98185158",
+    "description": "A derogatory term derived from 'cuckold', frequently used as a racist dog whistle in alt-right contexts to demean Black men and others.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Cuckservative"
+    ],
+    "severity": "mid",
+    "uuid": "31e1d078-3255-4fdf-b3a2-db42cf6ca3a7",
+    "description": "A portmanteau of 'cuck' and 'conservative', used to describe conservative politicians perceived as insufficiently white-nationalist or too accommodating to outsiders.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Countersignal"
+    ],
+    "severity": "mid",
+    "uuid": "017c58f5-67bb-450a-a8cc-f7f2410e9378",
+    "description": "A tactic in online discourse where one signals disagreement or distance from a more extreme position, often used to evade moderation while still promoting similar ideas; common in conspiracy communities.",
+    "tags": [
+      "conspiracy"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Groyper"
+    ],
+    "severity": "mid",
+    "uuid": "3ee0c7e3-72bf-4747-86b4-ad1e29ec3a4a",
+    "description": "A term referring to followers of Nick Fuentes and the America First movement, associated with white nationalism and the alt-right; named after the frog meme variant.",
+    "tags": [
+      "white-supremacist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Pajeet"
+    ],
+    "severity": "high",
+    "uuid": "710affae-87bf-4aeb-8efe-984cf41ab372",
+    "description": "A racist slur targeting South Asian people, particularly Indian men, used extensively in racist online contexts and /pol/ communities.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Wigger"
+    ],
+    "severity": "mid",
+    "uuid": "166cc424-5bd9-4462-b59f-ce51d7bfe295",
+    "description": "A derogatory term combining 'white' and 'nigger', used to mock White people who adopt African American culture; also used as a general racist epithet.",
+    "tags": [
+      "racist"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Shekel"
+    ],
+    "severity": "mid",
+    "uuid": "3d8cd0d7-218c-4665-a450-dccd3eac0d2f",
+    "description": "An antisemitic dog whistle referring to Jewish people and money, based on the stereotype that Jewish people are greedy or control finance through 'shekels'.",
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Shlomo"
+    ],
+    "severity": "mid",
+    "uuid": "d8fc03c8-27f3-4ecd-96a2-8092dc2158dc",
+    "description": "A name (Shlomo) used as an antisemitic dog whistle, particularly in online communities, often paired with stereotypes about Jewish control.",
+    "tags": [
+      "antisemitic"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Shoah"
+    ],
+    "severity": "high",
+    "uuid": "81541919-3d5b-483b-8901-c20a2e0f6988",
+    "description": "The Hebrew word for 'catastrophe', specifically used to refer to the Holocaust; in antisemitic contexts, used to deny or minimize the Holocaust.",
+    "tags": [
+      "antisemitic",
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
+  },
+  {
+    "terms": [
+      "Gorillion"
+    ],
+    "severity": "high",
+    "uuid": "2691f841-d377-4a2c-9fca-a0e93b8e9358",
+    "description": "A Holocaust denial meme mocking the figure of 6 million Jewish victims, replacing it with 'gorillion' to suggest the number is inflated or a hoax.",
+    "tags": [
+      "holocaust-denial"
+    ],
+    "sources": [
+      "https://rationalwiki.org/wiki/Alt-right_glossary"
+    ]
   }
 ]

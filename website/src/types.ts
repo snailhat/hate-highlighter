@@ -10,8 +10,8 @@ export interface DictionaryEntry {
   uuid?: string;
   /** Human-readable description of the term and its significance. */
   description?: string;
-  /** URL linking to a reference or source for this term. */
-  source_url?: string;
+  /** URLs linking to references or sources for this term. */
+  sources?: string[];
   /** Categorization tags for the term (e.g., "antisemitic", "white-supremacist", "holocaust-denial"). */
   tags?: string[];
 }

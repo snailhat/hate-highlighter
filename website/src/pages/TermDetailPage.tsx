@@ -116,20 +116,24 @@ export function TermDetailPage() {
         </CardContent>
       </Card>
 
-      {entry.source_url && (
+      {entry.sources && entry.sources.length > 0 && (
         <Card className="mt-4">
           <CardTitle>Further reading</CardTitle>
           <CardContent className="space-y-2">
-            <p>
-              <a
-                href={entry.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline-offset-4 hover:underline"
-              >
-                {entry.source_url}
-              </a>
-            </p>
+            <ul className="list-disc pl-5 space-y-1">
+              {entry.sources.map((source) => (
+                <li key={source}>
+                  <a
+                    href={source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    {source}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </CardContent>
         </Card>
       )}

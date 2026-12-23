@@ -27,10 +27,10 @@ function makeRect(x: number, y: number, width: number, height: number): DOMRect 
 }
 
 const ENTRIES: DictionaryEntry[] = [
-  { terms: ['Abie'], severity: 'high', description: "Mocking form of Abraham", source_url: 'https://example.org/abie' },
-  { terms: ['Kike'], severity: 'high', description: 'An ethnic slur against Jews', source_url: 'https://example.org/kike' },
-  { terms: ['Globalists'], severity: 'mid', description: 'A dog-whistle for Jewish people', source_url: 'https://example.org/globalists' },
-  { terms: ['Greedy'], severity: 'low', description: 'A stereotype about Jews', source_url: undefined },
+  { terms: ['Abie'], severity: 'high', description: "Mocking form of Abraham", sources: ['https://example.org/abie'] },
+  { terms: ['Kike'], severity: 'high', description: 'An ethnic slur against Jews', sources: ['https://example.org/kike'] },
+  { terms: ['Globalists'], severity: 'mid', description: 'A dog-whistle for Jewish people', sources: ['https://example.org/globalists'] },
+  { terms: ['Greedy'], severity: 'low', description: 'A stereotype about Jews', sources: undefined },
 ];
 
 describe('buildTermLookup', () => {
@@ -44,7 +44,7 @@ describe('buildTermLookup', () => {
 
   it('aliases map to the same entry', () => {
     const entries: DictionaryEntry[] = [
-      { terms: ['Hebe', 'Heeb'], severity: 'high', description: 'slur', source_url: 'https://example.org' },
+      { terms: ['Hebe', 'Heeb'], severity: 'high', description: 'slur', sources: ['https://example.org'] },
     ];
     const lookup = buildTermLookup(entries);
     expect(lookup.get('hebe')).toBe(lookup.get('heeb'));
@@ -116,7 +116,7 @@ describe('tooltip rendering', () => {
     showTooltip(tooltip, entry, makeRect(0, 0, 100, 100));
     const desc = tooltip.querySelector('.hh-tooltip-description');
     expect(desc?.textContent).toBe('No description available.');
-    // No source link when source_url is undefined
+    // No source link when sources is undefined
     expect(tooltip.querySelector('.hh-tooltip-source')).toBeNull();
   });
 
