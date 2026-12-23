@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.3.1...hate-highlighter-v0.4.0) (2026-12-23)
+
+
+### Features
+
+* **dictionary:** add categorization tags to dictionary entries ([6ac6698](https://github.com/snailhat/hate-highlighter/commit/6ac66984c54088badccdd2650ccf5b6ef1bb0926))
+* **dictionary:** migrate source_url to sources array + add 29 glossary entries from RationalWiki ([552ba65](https://github.com/snailhat/hate-highlighter/commit/552ba65582f46d981293acc0acce7c0faab6da25))
+
 ## [0.3.1](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.3.0...hate-highlighter-v0.3.1) (2026-12-22)
 
 
