@@ -48,11 +48,31 @@ describe('TermDetailPage', () => {
   it('renders entry details once loaded', async () => {
     setFetchResponse(true, 200, [entry]);
     const { container } = renderPage(entry.uuid);
-    await waitFor(() => expect(container.textContent).toContain('Hebe, Heeb'));
+    await waitFor(() => expect(container.textContent).toContain('Hebe'));
     expect(container.textContent).toContain('High');
-    expect(container.textContent).toContain(`UUID: ${entry.uuid}`);
+    expect(container.textContent).not.toContain(`UUID: ${entry.uuid}`);
     expect(container.textContent).toContain(entry.description);
     expect(container.textContent).toContain(entry.sources![0]);
+  });
+
+  it('renders aliases as a sub-heading for multi-term entries', async () => {
+    setFetchResponse(true, 200, [entry]);
+    const { container } = renderPage(entry.uuid);
+    await waitFor(() => expect(container.textContent).toContain('Also known as: Heeb'));
+  });
+
+  it('renders tags under the heading', async () => {
+    setFetchResponse(true, 200, [entry]);
+    const { container } = renderPage(entry.uuid);
+    await waitFor(() => expect(container.textContent).toContain('antisemitic'));
+    expect(container.textContent).toContain('jewish-slur');
+  });
+
+  it('does not render an aliases sub-heading for single-term entries', async () => {
+    setFetchResponse(true, 200, [{ ...entry, terms: ['Hebe'] }]);
+    const { container } = renderPage(entry.uuid);
+    await waitFor(() => expect(container.textContent).toContain('Hebe'));
+    expect(container.textContent).not.toContain('Also known as');
   });
 
   it('shows a not-found error when the uuid matches nothing', async () => {

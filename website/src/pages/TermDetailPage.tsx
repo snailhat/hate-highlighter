@@ -43,83 +43,45 @@ export function TermDetailPage() {
     </div>
   );
 
-  const severityText =
-    entry.severity === 'high'
-      ? 'Unambiguous hate speech.'
-      : entry.severity === 'mid'
-        ? 'Probably hateful but in some contexts might be innocent.'
-        : 'Probably innocent but in some contexts might be hateful.';
-
   return (
     <div className="page">
       <header className="page-header">
         <div className="flex items-center gap-4 flex-wrap">
-          <h1>{entry.terms.join(', ')}</h1>
+          <h1>{entry.terms[0]}</h1>
           <SeverityBadge severity={entry.severity} />
         </div>
-        <p className="text-sm text-muted-foreground">UUID: {entry.uuid}</p>
+
+        {/* Aliases as sub-heading for multi-term entries; remove the old "Tracked terms" card */}
+        {entry.terms.length > 1 && (
+          <p className="text-sm text-muted-foreground mt-1">
+            Also known as: {entry.terms.slice(1).join(', ')}
+          </p>
+        )}
+
+        {/* Tags under the heading; remove the old Tags card */}
+        {entry.tags && entry.tags.length > 0 && (
+          <div className="flex flex-wrap gap-2 mt-3">
+            {entry.tags.map((tag) => (
+              <Badge key={tag} variant="outline" className="text-xs border-input">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )}
       </header>
 
-      {entry.tags && entry.tags.length > 0 && (
-        <Card className="mt-4">
-          <CardTitle>Tags</CardTitle>
-          <CardContent className="space-y-2">
-            <div className="flex flex-wrap gap-2">
-              {entry.tags.map((tag) => (
-                <Badge key={tag} variant="outline" className="text-xs border-input">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      <Card>
-        <CardTitle>Tracked terms</CardTitle>
-        <CardContent className="space-y-2">
-          <ul className="list-disc pl-5 space-y-1 text-sm">
-            {entry.terms.map((term) => (
-              <li key={term}>{term}</li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
-
-      {entry.description && (
-        <Card className="mt-4">
+      {/* Description card with more padding */}
+      <Card className="mt-6">
+        <CardContent className="p-8 space-y-3">
           <CardTitle>Description</CardTitle>
-          <CardContent className="space-y-2 text-sm">{entry.description}</CardContent>
-        </Card>
-      )}
-
-      <Card className="mt-4">
-        <CardTitle>About</CardTitle>
-        <CardContent className="space-y-2">
-          <p className="text-sm">
-            This entry is rated{' '}
-            <strong className="text-foreground">{entry.severity}</strong> severity.
-            {severityText}
-          </p>
-          <p className="text-sm">
-            View the source entry in{' '}
-            <a
-              href="https://github.com/snailhat/hate-highlighter/blob/main/dictionary/words.json"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary underline-offset-4 hover:underline"
-            >
-              dictionary/words.json
-            </a>
-            .
-          </p>
+          <p className="text-sm">{entry.description}</p>
         </CardContent>
       </Card>
 
       {entry.sources && entry.sources.length > 0 && (
-        <Card className="mt-4">
-          <CardTitle>Further reading</CardTitle>
-          <CardContent className="space-y-2">
+        <Card className="mt-6">
+          <CardContent className="p-8 space-y-2">
+            <CardTitle>Further reading</CardTitle>
             <ul className="list-disc pl-5 space-y-1">
               {entry.sources.map((source) => (
                 <li key={source}>
