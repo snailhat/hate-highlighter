@@ -1,9 +1,13 @@
 import { describe, it, expect } from 'bun:test';
-import { render } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { render, fireEvent } from '@testing-library/react';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { setupDom } from './setup-dom';
 import { DictionaryPage } from '../src/pages/DictionaryPage';
 import type { DictionaryRow } from '../src/types';
+
+function TermDetailStub() {
+  return <div>Term Detail Stub</div>;
+}
 
 // Install happy-dom globals before rendering anything.
 setupDom();
@@ -17,7 +21,10 @@ const rows: DictionaryRow[] = [
 const renderPage = (initialRows = rows) =>
   render(
     <MemoryRouter>
-      <DictionaryPage rows={initialRows} />
+      <Routes>
+        <Route path="/" element={<DictionaryPage rows={initialRows} />} />
+        <Route path="/term/:uuid" element={<TermDetailStub />} />
+      </Routes>
     </MemoryRouter>,
   );
 
@@ -43,12 +50,12 @@ describe('DictionaryPage', () => {
     expect(container.textContent).toContain('3 of 3 terms');
   });
 
-  it('renders a View link per row pointing at /term/:uuid', () => {
+  it('does not render View links', () => {
     const { container } = renderPage();
     const links = container.querySelectorAll('a[href]');
     const viewLinks = Array.from(links).filter((l) => l.textContent === 'View');
-    expect(viewLinks).toHaveLength(3);
-    expect(viewLinks[0]!.getAttribute('href')).toBe('/term/u-alpha');
+    // No View links remain after the refactor
+    expect(viewLinks).toHaveLength(0);
   });
 
   it('filters rows by search term (case-insensitive)', () => {
@@ -72,5 +79,13 @@ describe('DictionaryPage', () => {
     typeSearch(container, 'zzz-no-match');
     expect(container.textContent).toContain('No terms match your search.');
     expect(container.textContent).not.toContain('Alpha');
+  });
+
+  it('clicking a row navigates to the term detail page', async () => {
+    const { container, findByText } = renderPage();
+    const row = container.querySelector('tbody tr')!;
+    fireEvent.click(row);
+    // After clicking a row, navigation should happen to the term detail route
+    expect(await findByText('Term Detail Stub')).toBeTruthy();
   });
 });

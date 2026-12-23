@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Table,
   TableBody,
@@ -21,6 +21,7 @@ export interface DictionaryPageProps {
 
 export function DictionaryPage({ rows }: DictionaryPageProps) {
   const [query, setQuery] = useState('');
+  const navigate = useNavigate();
 
   const filtered = rows.filter(
     (row) =>
@@ -62,12 +63,15 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
                 <TableHead className="w-1/2">Term</TableHead>
                 <TableHead className="w-1/6">Severity</TableHead>
                 <TableHead className="w-1/6">Tags</TableHead>
-                <TableHead className="w-1/3">Details</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.map((row) => (
-                <TableRow key={`${row.uuid}-${row.term}`}>
+                <TableRow
+                  key={`${row.uuid}-${row.term}`}
+                  onClick={() => navigate(`/term/${row.uuid}`)}
+                  className="cursor-pointer"
+                >
                   <TableCell className="font-medium">{row.term}</TableCell>
                   <TableCell>
                     <SeverityBadge severity={row.severity} />
@@ -78,9 +82,6 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
                         {tag}
                       </Badge>
                     ))}
-                  </TableCell>
-                  <TableCell>
-                    <Link to={`/term/${row.uuid}`}>View</Link>
                   </TableCell>
                 </TableRow>
               ))}
