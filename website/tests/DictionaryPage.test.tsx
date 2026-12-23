@@ -59,9 +59,10 @@ const clearTagFilters = (container: HTMLElement) => {
  * instead so the controlled component updates. */
 const typeSearch = (container: HTMLElement, value: string) => {
   const input = container.querySelector('#search-input')! as HTMLInputElement;
-  // Setting .value directly bypasses React's value tracker, so use the native
-  // setter to make React's controlled input pick up the change.
-  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set;
+  // happy-dom + React 19 don't always route fireEvent.change through React's
+  // onChange listener for controlled MUI inputs. Set the value directly via the
+  // native setter and dispatch an input event so the controlled component updates.
+  const setValue = Object.getOwnPropertyDescriptor(input.constructor.prototype, 'value')!.set;
   setValue.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true, cancelable: true }));
 };

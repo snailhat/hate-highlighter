@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { Button } from './ui/button';
+import { Box, Button } from '@mui/material';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Typography from '@mui/material/Typography';
 
 export interface TagFilterProps {
   /** Every tag known to the dictionary, sorted. */
@@ -41,64 +43,75 @@ export function TagFilter({
       }
     };
     document.addEventListener('mousedown', handleClick);
-    return () =>
-      document.removeEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
   }, [open]);
 
   return (
-    <div ref={containerRef} className="inline-block">
+    <Box
+      ref={containerRef}
+      sx={{ display: 'inline-block', position: 'relative' }}
+    >
       <Button
-        variant="outline"
-        size="sm"
+        variant="outlined"
+        size="small"
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="whitespace-nowrap"
+        sx={{ whiteSpace: 'nowrap' }}
       >
         Filter by tag
         {selected.size > 0 && (
-          <span className="ml-2 text-xs font-medium">
+          <Typography
+            sx={{ ml: 1, fontSize: '0.75rem', fontWeight: 500 }}
+          >
             {selected.size} selected
-          </span>
+          </Typography>
         )}
-        <ChevronDown className="ml-1 h-3.5 w-3.5 shrink-0" />
       </Button>
       {open && (
-        <div
-          className="absolute z-50 mt-1.5 w-56 rounded-md border border-input bg-popover p-1 shadow-lg"
+        <Box
+          sx={{
+            position: 'absolute',
+            zIndex: 50,
+            mt: '1.5rem',
+            width: 224,
+            p: 1,
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 2,
+            bgcolor: 'background.paper',
+            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
+          }}
           role="group"
           aria-label="Filter by tag"
         >
           {tags.map((tag) => {
             const active = selected.has(tag);
             return (
-              <label
+              <FormControlLabel
                 key={tag}
-                className="flex items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-sm hover:bg-accent"
-              >
-                <input
-                  type="checkbox"
-                  checked={active}
-                  onChange={() => onToggle(tag)}
-                  aria-checked={active}
-                  className="shrink-0"
-                />
-                {tag}
-              </label>
+                label={tag}
+                control={
+                  <Checkbox
+                    checked={active}
+                    onChange={() => onToggle(tag)}
+                  />
+                }
+              />
             );
           })}
           {selected.size > 0 && (
             <Button
-              variant="ghost"
-              size="sm"
+              variant="text"
+              size="small"
               onClick={onClear}
-              className="mx-auto mt-2 text-xs whitespace-nowrap"
+              sx={{ mx: 'auto', mt: 1, fontSize: '0.75rem' }}
             >
               Clear
             </Button>
           )}
-        </div>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 }

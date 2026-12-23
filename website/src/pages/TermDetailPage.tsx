@@ -1,11 +1,10 @@
-import { useParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { loadDictionary } from '../data';
 import { findEntryByUuid } from '../types';
 import { SeverityBadge } from '../components/SeverityBadge';
-import { Badge } from '../components/ui/badge';
-import { Card, CardContent, CardTitle } from '../components/ui/card';
+import { Box, Card, CardContent, Chip, Typography } from '@mui/material';
 
 export function TermDetailPage() {
   const { uuid } = useParams<{ uuid: string }>();
@@ -24,87 +23,84 @@ export function TermDetailPage() {
   }, [uuid]);
 
   if (error) return (
-    <div className="page">
+    <Box>
       <Card>
-        <CardTitle>Term not found</CardTitle>
         <CardContent>
-          <p>{error}</p>
+          <Typography variant="h6" gutterBottom>Term not found</Typography>
+          <Typography variant="body1">{error}</Typography>
           <Link to="/dictionary">Back to dictionary</Link>
         </CardContent>
       </Card>
-    </div>
+    </Box>
   );
 
   if (!entry) return (
-    <div className="page">
+    <Box>
       <Card>
-        <CardTitle>Loading…</CardTitle>
+        <CardContent>
+          <Typography variant="h6" gutterBottom>Loading…</Typography>
+        </CardContent>
       </Card>
-    </div>
+    </Box>
   );
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <div className="flex items-center gap-4 flex-wrap">
-          <h1>{entry.terms[0]}</h1>
+    <Box>
+      <Box sx={{ mb: 3 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap', mb: 1 }}>
+          <Typography variant="h4" noWrap>{entry.terms[0]}</Typography>
           <SeverityBadge severity={entry.severity} />
-        </div>
+        </Box>
 
-        {/* Aliases as sub-heading for multi-term entries; remove the old "Tracked terms" card */}
         {entry.terms.length > 1 && (
-          <p className="text-sm text-muted-foreground mt-1">
+          <Typography variant="body2" color="text.secondary">
             Also known as: {entry.terms.slice(1).join(', ')}
-          </p>
+          </Typography>
         )}
 
-        {/* Tags under the heading; remove the old Tags card */}
         {entry.tags && entry.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mt-3">
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 2 }}>
             {entry.tags.map((tag) => (
-              <Badge key={tag} variant="outline" className="text-xs border-input">
-                {tag}
-              </Badge>
+              <Chip key={tag} label={tag} size="small" variant="outlined" />
             ))}
-          </div>
+          </Box>
         )}
-      </header>
+      </Box>
 
-      {/* Description card with more padding */}
-      <Card className="mt-6">
-        <CardContent className="p-8 space-y-3">
-          <CardTitle>Description</CardTitle>
-          <p className="text-sm">{entry.description}</p>
+      <Card sx={{ mb: 3 }}>
+        <CardContent>
+          <Typography variant="h6" gutterBottom>Description</Typography>
+          <Typography variant="body1">{entry.description}</Typography>
         </CardContent>
       </Card>
 
       {entry.sources && entry.sources.length > 0 && (
-        <Card className="mt-6">
-          <CardContent className="p-8 space-y-2">
-            <CardTitle>Further reading</CardTitle>
-            <ul className="list-disc pl-5 space-y-1">
+        <Card sx={{ mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>Further reading</Typography>
+            <Box component="ul" sx={{ listStyle: 'disc', pl: 3, mt: 1 }}>
               {entry.sources.map((source) => (
-                <li key={source}>
+                <Box component="li" key={source} sx={{ mb: 0.5 }}>
                   <a
                     href={source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary underline-offset-4 hover:underline"
+                    style={{ textDecoration: 'underline' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'none'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'underline'; }}
                   >
                     {source}
                   </a>
-                </li>
+                </Box>
               ))}
-            </ul>
+            </Box>
           </CardContent>
         </Card>
       )}
 
-      <p className="mt-6">
-        <Link to="/dictionary" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
-          &larr; Back to dictionary
-        </Link>
-      </p>
-    </div>
+      <Typography variant="body2" color="text.secondary" sx={{ display: 'block', mt: 3 }}>
+        <Link to="/dictionary" style={{ textDecoration: 'underline' }}>← Back to dictionary</Link>
+      </Typography>
+    </Box>
   );
 }

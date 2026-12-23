@@ -1,4 +1,4 @@
-import { Badge } from './ui/badge';
+import Chip from '@mui/material/Chip';
 import type { Severity } from '../types';
 
 export const SEVERITY_LABELS: Record<Severity, string> = {
@@ -7,10 +7,10 @@ export const SEVERITY_LABELS: Record<Severity, string> = {
   high: 'High',
 };
 
-const SEVERITY_CLASSES: Record<Severity, string> = {
-  low: 'bg-blue-500/15 text-blue-400 border border-blue-500/30',
-  mid: 'bg-amber-500/15 text-amber-400 border border-amber-500/30',
-  high: 'bg-red-500/15 text-red-400 border border-red-500/30',
+const SEVERITY_COLORS: Record<Severity, 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning'> = {
+  low: 'info',
+  mid: 'warning',
+  high: 'error',
 };
 
 export interface SeverityBadgeProps {
@@ -19,12 +19,12 @@ export interface SeverityBadgeProps {
 
 export function SeverityBadge({ severity }: SeverityBadgeProps) {
   return (
-    <Badge
-      variant="outline"
-      className={SEVERITY_CLASSES[severity]}
+    <Chip
+      label={SEVERITY_LABELS[severity]}
+      size="small"
+      variant="outlined"
+      color={SEVERITY_COLORS[severity]}
       title={`Severity: ${SEVERITY_LABELS[severity]}`}
-    >
-      {SEVERITY_LABELS[severity]}
-    </Badge>
+    />
   );
 }
