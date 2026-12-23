@@ -12,8 +12,8 @@ import {
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Badge } from '../components/ui/badge';
-import { Button } from '../components/ui/button';
 import { SeverityBadge } from '../components/SeverityBadge';
+import { TagFilter } from '../components/TagFilter';
 import type { DictionaryRow } from '../types';
 
 export interface DictionaryPageProps {
@@ -76,39 +76,12 @@ export function DictionaryPage({ rows }: DictionaryPageProps) {
       </div>
 
       {allTags.length > 0 && (
-        <div className="toolbar tag-filter-toolbar">
-          <Label className="flex items-center gap-2">
-            Filter by tag
-            {selectedTags.size > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={clearTags}
-                className="ml-2 text-xs"
-              >
-                Clear
-              </Button>
-            )}
-          </Label>
-          <div className="flex flex-wrap gap-1.5">
-            {allTags.map((tag) => {
-              const active = selectedTags.has(tag);
-              return (
-                <Button
-                  key={tag}
-                  type="button"
-                  variant={active ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => toggleTag(tag)}
-                  aria-pressed={active}
-                  className="whitespace-nowrap"
-                >
-                  {tag}
-                </Button>
-              );
-            })}
-          </div>
-        </div>
+        <TagFilter
+          tags={allTags}
+          selected={selectedTags}
+          onToggle={toggleTag}
+          onClear={clearTags}
+        />
       )}
 
       {filtered.length > 0 ? (

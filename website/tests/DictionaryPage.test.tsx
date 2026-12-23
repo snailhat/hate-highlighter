@@ -28,11 +28,30 @@ const renderPage = (initialRows = rows) =>
     </MemoryRouter>,
   );
 
-const clickTag = (container: HTMLElement, tag: string) => {
-  const button = Array.from(
+const tagFilterTrigger = (container: HTMLElement) =>
+  Array.from(
     container.querySelectorAll<HTMLButtonElement>('button'),
-  ).find((b) => b.textContent === tag)!;
-  fireEvent.click(button);
+  ).find((b) => b.textContent?.startsWith('Filter by tag'))!;
+
+const openTagFilter = (container: HTMLElement) => {
+  fireEvent.click(tagFilterTrigger(container));
+};
+
+const clickTagCheckbox = (container: HTMLElement, tag: string) => {
+  const input = Array.from(
+    container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'),
+  ).find(
+    (input) => input.closest('label')?.textContent?.trim() === tag,
+  );
+  expect(input).toBeDefined();
+  fireEvent.click(input!);
+};
+
+const clearTagFilters = (container: HTMLElement) => {
+  const clearButton = Array.from(
+    container.querySelectorAll<HTMLButtonElement>('button'),
+  ).find((b) => b.textContent === 'Clear')!;
+  fireEvent.click(clearButton);
 };
 
 /** happy-dom + React 19 don't always route fireEvent.input through React's
@@ -55,6 +74,11 @@ describe('DictionaryPage', () => {
     expect(container.textContent).toContain('Bravo');
     expect(container.textContent).toContain('charlie');
     expect(container.textContent).toContain('3 of 3 terms');
+  });
+
+  it('renders a tag filter trigger', () => {
+    const { container } = renderPage();
+    expect(tagFilterTrigger(container).textContent).toBe('Filter by tag');
   });
 
   it('does not render View links', () => {
@@ -96,21 +120,24 @@ describe('DictionaryPage', () => {
     expect(await findByText('Term Detail Stub')).toBeTruthy();
   });
 
-  it('renders a filter button for each unique tag', () => {
+  it('renders one checkbox per unique tag in the dropdown', () => {
     const { container } = renderPage();
-    const buttons = Array.from(
-      container.querySelectorAll<HTMLButtonElement>('button'),
-    );
+    openTagFilter(container);
     for (const tag of ['tag-a', 'tag-b', 'tag-c']) {
-      expect(
-        buttons.some((b) => b.textContent === tag),
-      ).toBe(true);
+      const input = Array.from(
+        container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'),
+      ).find(
+        (i) => i.closest('label')?.textContent?.trim() === tag,
+      );
+      expect(input).toBeDefined();
+      expect(input!.checked).toBe(false);
     }
   });
 
-  it('filters rows by tag when a tag button is clicked', () => {
+  it('filters rows by tag when a tag checkbox is checked', () => {
     const { container } = renderPage();
-    clickTag(container, 'tag-a');
+    openTagFilter(container);
+    clickTagCheckbox(container, 'tag-a');
     expect(container.textContent).toContain('Alpha');
     expect(container.textContent).not.toContain('Bravo');
     expect(container.textContent).not.toContain('charlie');
@@ -119,17 +146,34 @@ describe('DictionaryPage', () => {
 
   it('selecting multiple tags matches rows with any selected tag (OR)', () => {
     const { container } = renderPage();
-    clickTag(container, 'tag-a');
-    clickTag(container, 'tag-c');
+    openTagFilter(container);
+    clickTagCheckbox(container, 'tag-a');
+    clickTagCheckbox(container, 'tag-c');
     expect(container.textContent).toContain('Alpha');
     expect(container.textContent).toContain('charlie');
     expect(container.textContent).not.toContain('Bravo');
     expect(container.textContent).toContain('2 of 3 terms');
   });
 
+  it('unchecking a tag removes its rows from the results', () => {
+    const { container } = renderPage();
+    openTagFilter(container);
+    clickTagCheckbox(container, 'tag-a');
+    clickTagCheckbox(container, 'tag-b');
+    expect(container.textContent).toContain('Alpha');
+    expect(container.textContent).toContain('Bravo');
+    expect(container.textContent).toContain('2 of 3 terms');
+
+    clickTagCheckbox(container, 'tag-b');
+    expect(container.textContent).toContain('Alpha');
+    expect(container.textContent).not.toContain('Bravo');
+    expect(container.textContent).toContain('1 of 3 terms');
+  });
+
   it('shows an empty state when no rows match the selected tags', () => {
     const { container } = renderPage();
-    clickTag(container, 'tag-c');
+    openTagFilter(container);
+    clickTagCheckbox(container, 'tag-c');
     typeSearch(container, 'bravo');
     expect(container.textContent).toContain('No terms match your search.');
     expect(container.textContent).not.toContain('Bravo');
@@ -137,12 +181,10 @@ describe('DictionaryPage', () => {
 
   it('clears tag filters and restores all rows', () => {
     const { container } = renderPage();
-    clickTag(container, 'tag-a');
+    openTagFilter(container);
+    clickTagCheckbox(container, 'tag-a');
     expect(container.textContent).toContain('1 of 3 terms');
-    const clearButton = Array.from(
-      container.querySelectorAll<HTMLButtonElement>('button'),
-    ).find((b) => b.textContent === 'Clear')!;
-    fireEvent.click(clearButton);
+    clearTagFilters(container);
     expect(container.textContent).toContain('Alpha');
     expect(container.textContent).toContain('Bravo');
     expect(container.textContent).toContain('charlie');
