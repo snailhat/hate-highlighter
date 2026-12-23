@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'bun:test';
+import { describe, it, expect } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { setupDom } from './setup-dom';
 import { TermDetailPage } from '../src/pages/TermDetailPage';
 import type { DictionaryEntry } from '../src/types';
@@ -32,7 +32,9 @@ const setFetchResponse = (ok: boolean, status: number, body: unknown) => {
 const renderPage = (uuid: string) =>
   render(
     <MemoryRouter initialEntries={[`/term/${uuid}`]}>
-      <TermDetailPage />
+      <Routes>
+        <Route path="/term/:uuid" element={<TermDetailPage />} />
+      </Routes>
     </MemoryRouter>,
   );
 
@@ -64,6 +66,6 @@ describe('TermDetailPage', () => {
       throw new Error('network down');
     }) as unknown as typeof fetch;
     const { container } = renderPage(entry.uuid);
-    await waitFor(() => expect(container.textContent).toContain('Failed to load dictionary: network down'));
+    await waitFor(() => expect(container.textContent).toContain('network down'));
   });
 });

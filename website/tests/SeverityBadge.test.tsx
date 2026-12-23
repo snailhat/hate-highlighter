@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'bun:test';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { render } from '@testing-library/react';
 import { setupDom } from './setup-dom';
 import { SeverityBadge } from '../src/components/SeverityBadge';
 import type { Severity } from '../src/types';

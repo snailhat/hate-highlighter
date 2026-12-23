@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'bun:test';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { loadDictionary } from '../src/data';
 
 // A mutable mock fetch response. Tests set `mockResponse` before calling loadDictionary.
