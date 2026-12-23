@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.4.0...hate-highlighter-v0.5.0) (2026-12-23)
+
+
+### Features
+
+* **dictionary:** reclassify 'Protocol of the Elders of Zion' to high severity ([945a984](https://github.com/snailhat/hate-highlighter/commit/945a9849058321dd280dbc4e436a7dae5656a53a))
+
 ## [0.4.0](https://github.com/snailhat/hate-highlighter/compare/hate-highlighter-v0.3.1...hate-highlighter-v0.4.0) (2026-12-23)
 
 
