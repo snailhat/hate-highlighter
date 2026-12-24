@@ -24,7 +24,7 @@
     "@eslint/json": "^2.0.1",
     "@eslint/markdown": "^8.0.3",
     "@types/mark.js": "^8.11.12",
-    "bun-types": "^1.4.5",
+    "bun-types": "^1.5.0",
     "eslint": "^10.8.0",
     "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
