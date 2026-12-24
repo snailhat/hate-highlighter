@@ -26,7 +26,7 @@
     "@types/mark.js": "^8.11.12",
     "bun-types": "^1.4.5",
     "eslint": "^10.8.0",
-    "globals": "^17.9.0",
+    "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "mark.js": "^8.11.1",
     "typescript": "^5.9.3",
