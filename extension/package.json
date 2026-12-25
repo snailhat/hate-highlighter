@@ -19,9 +19,9 @@
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
-    "@eslint/css": "^1.4.0",
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@eslint/json": "^2.0.1",
+    "@eslint/json": "^2.1.2",
     "@eslint/markdown": "^9.1.0",
     "@types/mark.js": "^8.11.12",
     "bun-types": "^1.5.0",
@@ -31,6 +31,6 @@
     "mark.js": "^8.11.1",
     "typescript": "^7.1.2",
     "typescript-eslint": "^8.77.0",
-    "wxt": "^0.20.27"
+    "wxt": "^0.21.5"
   }
 }
