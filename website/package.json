@@ -30,7 +30,7 @@
     "@vitejs/plugin-react": "^4.4.0",
     "bun-types": "^1.4.5",
     "eslint": "^10.8.0",
-    "globals": "^17.9.0",
+    "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
     "typescript": "^5.9.3",
